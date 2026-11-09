@@ -8,7 +8,7 @@
 
 ## 📌 Project Overview
 *SooGood*은 러브수의 75만 글로벌 팬덤(타깃 가설: 공식 패널 채널별 주변분포 기반 미국 25~44세 여성)을 위한 **숏츠 기반의 K-Food & K-Culture 큐레이션 및 커머스 플랫폼**입니다.
-복잡하고 정적인 텍스트 상세페이지 대신 15초 직관적인 숏츠 영상을 전면에 배치하고, 클릭 시 전체 레시피와 FDA 기준 영양·성분 분석을 제공하는 하이브리드 UX를 지향합니다.
+복잡하고 정적인 텍스트 상세페이지 대신 15초 직관적인 숏츠 영상을 전면에 배치하고, 클릭 시 전체 레시피와 검토용 영문 성분 초안과 추정 영양 정보을 제공하는 하이브리드 UX를 지향합니다.
 
 ---
 
@@ -64,7 +64,7 @@ This project is built for **Render** (not Cloudflare). `Dockerfile` is a Next.js
 1. Render Dashboard -> **New -> Blueprint** -> select this repo -> **Apply**.
 2. Health check: `/api/health`. Optional env: `DEMO_MODE` (`true` by default), `DEMO_SECRET` (stable demo-cookie signing secret; random per boot if unset).
 
-### 60-second judge walkthrough
+### Suggested judge walkthrough (not a timing guarantee)
 1. `/` - swipe the feed, open **Recipe** and the detail sheet.
 2. Switch to **Seller** - *Use sample* -> **Generate English ingredient draft** -> **Submit for review**.
 3. Switch to **Admin** - **Approve** it.
