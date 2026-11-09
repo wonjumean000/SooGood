@@ -14,14 +14,12 @@ interface SeedDef {
   nameEn: string;
   category: Product['category'];
   priceUsd: number;
-  amazonQuery: string;
   caption: string;
   hashtags: string[];
   emoji: string;
   gradient: string;
   raw: string;
   status: Product['status'];
-  verified: boolean;
   likes: number;
   nonGmo?: boolean;
   recipe?: Product['recipe'];
@@ -36,17 +34,15 @@ const defs: SeedDef[] = [
     nameEn: 'Whole Napa Cabbage Kimchi',
     category: 'Kimchi & Ferments',
     priceUsd: 14.99,
-    amazonQuery: 'napa cabbage kimchi korean',
-    caption: 'Soo\'s fridge is NEVER without this. Crunchy, tangy, fizzy - cut it, fry it, stew it. 🥬🔥',
-    hashtags: ['kimchi', 'kfood', 'lovesoo', 'probiotic'],
+    caption: 'Crunchy, tangy, fizzy - cut it, fry it, stew it. 🥬🔥',
+    hashtags: ['kimchi', 'kfood', 'probiotic'],
     emoji: '🥬',
     gradient: 'from-red-600 via-orange-500 to-amber-400',
     raw: '통배추, 무, 고춧가루, 쪽파, 마늘, 멸치액젓, 새우젓, 생강, 찹쌀, 설탕, 천일염',
     status: 'Published',
-    verified: true,
     likes: 48210,
     recipe: {
-      title: 'Soo-style Kimchi Jjigae (Stew)',
+      title: 'Kimchi Jjigae (Stew)',
       time: '25 min',
       steps: [
         'Slice 2 cups of well-fermented kimchi and 150g pork belly (or firm tofu for a vegetarian version).',
@@ -64,14 +60,12 @@ const defs: SeedDef[] = [
     nameEn: 'Sun-Dried Chili Paste (Gochujang)',
     category: 'Sauces & Pastes',
     priceUsd: 11.49,
-    amazonQuery: 'sun dried gochujang korean red chili paste',
     caption: 'The sweet-spicy-savory secret behind every viral Korean sauce. One spoon = instant restaurant vibes. 🌶️',
-    hashtags: ['gochujang', 'koreansauce', 'spicy', 'lovesoo'],
+    hashtags: ['gochujang', 'koreansauce', 'spicy'],
     emoji: '🌶️',
     gradient: 'from-rose-700 via-red-600 to-orange-500',
     raw: '태양초고춧가루, 찹쌀, 물엿, 정제소금, 메주가루, 보리엿기름, 정제수',
     status: 'Published',
-    verified: true,
     likes: 31877,
     recipe: {
       title: '5-Minute Gochujang Butter Noodles',
@@ -92,14 +86,12 @@ const defs: SeedDef[] = [
     nameEn: 'Korean Honey Sweet Potatoes (Gunggoguma)',
     category: 'Produce & Snacks',
     priceUsd: 18.99,
-    amazonQuery: 'korean honey sweet potato',
     caption: 'Roasted until the skin cracks and honey oozes out. Winter comfort food, Seoul-style. 🍠✨',
-    hashtags: ['sweetpotato', 'gunggoguma', 'koreansnack', 'lovesoo'],
+    hashtags: ['sweetpotato', 'gunggoguma', 'koreansnack'],
     emoji: '🍠',
     gradient: 'from-amber-500 via-orange-500 to-rose-500',
     raw: '고구마(국산) 100%',
     status: 'Published',
-    verified: false,
     likes: 22340,
     nonGmo: true,
   },
@@ -111,14 +103,12 @@ const defs: SeedDef[] = [
     nameEn: 'Cold-Pressed Toasted Sesame Oil',
     category: 'Oils',
     priceUsd: 16.99,
-    amazonQuery: 'korean toasted sesame oil',
     caption: 'Just a drizzle turns plain rice into magic. Fresh-pressed nutty aroma you can smell through the screen. 🌾',
-    hashtags: ['sesameoil', 'chamgireum', 'pantry', 'lovesoo'],
+    hashtags: ['sesameoil', 'chamgireum', 'pantry'],
     emoji: '🫙',
     gradient: 'from-yellow-600 via-amber-500 to-orange-400',
     raw: '참깨 100% (중국산 아님, 국산 참깨)',
     status: 'Published',
-    verified: true,
     likes: 17094,
     nonGmo: true,
   },
@@ -130,14 +120,12 @@ const defs: SeedDef[] = [
     nameEn: 'Perilla Oil Roasted Seaweed Snack',
     category: 'Produce & Snacks',
     priceUsd: 9.99,
-    amazonQuery: 'korean roasted seaweed snack perilla oil',
     caption: 'Crispy, salty, nutty. Pair with warm rice or eat straight from the pack.',
     hashtags: ['gim', 'seaweedsnack', 'kfood'],
     emoji: '🍙',
     gradient: 'from-emerald-700 via-teal-600 to-cyan-500',
     raw: '김, 들기름, 소금, 참깨',
     status: 'In Review',
-    verified: false,
     likes: 0,
   },
 ];
@@ -158,7 +146,7 @@ export function buildSeed(): Product[] {
       nameEn: d.nameEn,
       category: d.category,
       priceUsd: d.priceUsd,
-      amazonUrl: `https://www.amazon.com/s?k=${encodeURIComponent(d.amazonQuery)}`,
+      purchaseUrl: '',
       videoUrl: '',
       caption: d.caption,
       hashtags: d.hashtags,
@@ -166,7 +154,6 @@ export function buildSeed(): Product[] {
       gradient: d.gradient,
       koreanIngredientsRaw: d.raw,
       status: d.status,
-      verifiedBySoo: d.verified,
       likes: d.likes,
       createdAt: ts,
       updatedAt: ts,
