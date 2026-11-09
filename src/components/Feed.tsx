@@ -46,7 +46,7 @@ export default function Feed() {
                 <span className="rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold backdrop-blur">{idx + 1} / {items.length} - {p.category}</span>
               </div>
 
-              <div className="absolute bottom-[92px] right-3 flex flex-col items-center gap-4">
+              <div className="absolute bottom-[92px] right-3 z-10 flex flex-col items-center gap-4">
                 <button onClick={() => setLiked((l) => ({ ...l, [p.id]: !l[p.id] }))} className="flex flex-col items-center text-[11px] font-bold" aria-label="Like" aria-pressed={!!liked[p.id]}>
                   <span className="rounded-full bg-black/40 p-3 backdrop-blur"><Heart className={`h-6 w-6 transition ${liked[p.id] ? 'scale-110 fill-soo-500 text-soo-500' : ''}`} /></span>
                   {(p.likes + (liked[p.id] ? 1 : 0)).toLocaleString()}
