@@ -4,7 +4,7 @@ import { db } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
 
-/** body: { action: 'approve' | 'reject' | 'unpublish' | 'toggleVerified', note?: string } */
+/** body: { action: 'approve' | 'reject' | 'unpublish', note?: string } */
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
   const g = requireRole(req, 'admin');
   if (g.error) return g.error;
@@ -21,17 +21,11 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     case 'reject':
       if (p.status !== 'In Review') return NextResponse.json({ error: 'bad_state', message: `Cannot reject from ${p.status}.` }, { status: 409 });
       p.status = 'Rejected';
-      p.verifiedBySoo = false;
       p.reviewNote = String(body.note ?? '').slice(0, 300) || 'Rejected by reviewer.';
       break;
     case 'unpublish':
       if (p.status !== 'Published') return NextResponse.json({ error: 'bad_state' }, { status: 409 });
       p.status = 'In Review';
-      p.verifiedBySoo = false;
-      break;
-    case 'toggleVerified':
-      if (p.status !== 'Published') return NextResponse.json({ error: 'bad_state', message: 'Only Published products can carry [Verified by Soo].' }, { status: 409 });
-      p.verifiedBySoo = !p.verifiedBySoo;
       break;
     default:
       return NextResponse.json({ error: 'invalid_action' }, { status: 400 });
