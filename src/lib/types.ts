@@ -71,7 +71,8 @@ export interface Product extends ProductContent {
   nameEn: string;
   category: Category;
   priceUsd: number;
-  amazonUrl: string;
+  /** Optional external purchase link supplied by the seller. Empty = no outbound shop link shown. */
+  purchaseUrl: string;
   /** Direct .mp4 / YouTube Shorts link. Empty = animated poster card. */
   videoUrl: string;
   caption: string;
@@ -80,7 +81,6 @@ export interface Product extends ProductContent {
   gradient: string; // tailwind gradient classes
   koreanIngredientsRaw: string;
   status: ProductStatus;
-  verifiedBySoo: boolean;
   reviewNote?: string;
   likes: number;
   createdAt: string;
@@ -92,7 +92,7 @@ export interface ProductInput {
   nameEn: string;
   category: Category;
   priceUsd: number;
-  amazonUrl: string;
+  purchaseUrl: string;
   videoUrl: string;
   caption: string;
   koreanIngredientsRaw: string;
