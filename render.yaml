@@ -1,0 +1,20 @@
+# Render Blueprint - SooGood (Portal to Korea)
+# Deploy: Render Dashboard > New > Blueprint > select this repository.
+services:
+  - type: web
+    name: soogood-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE # sandbox Demo Role Switcher (mock session). Set to "false" to disable.
+        value: "true"
+      - key: PORT
+        value: "3000"
