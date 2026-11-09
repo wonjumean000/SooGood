@@ -26,5 +26,12 @@
    - AI 성분 분석 및 FDA Compliance 파이프라인
    - Render Blueprint (`render.yaml`) 인프라 및 확장성 설계
 
-3. **03. Business Model & Pitch Deck (작성 예정 / In Progress)**
-   - 가격 정책, 직판 및 입점 수수료 마진 구조, 운영 비용, 24개월 상용화 로드맵
+3. [**03. Business Model Specification (비즈니스 모델)**](docs/03_business_model.md)
+   - B2B 셀러 가치 제안 및 영문 숏폼 제작 툴 검증
+   - 무료/유료 경계, 광고 및 거래 수수료 장기 로드맵
+   - 단위 경제성 및 Render 인프라 비용 분석, 4단계 검증 계획
+
+4. [**04. MVP Scope & Role-Based Access Control (MVP 범위 및 권한)**](docs/04_mvp_scope_and_roles.md)
+   - 결제/정산 제외 및 기능 완성 중심 범위 확정
+   - 3대 계정 유형(Consumer, Seller, Admin) 권한 및 화면 흐름
+   - 심사용 Demo Role Switcher 격리 원칙 및 완료 기준(DoD)
