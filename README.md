@@ -1,14 +1,13 @@
-# Portal to Korea (Soo's K-Pantry)
+# SooGood (Portal to Korea)
 > **Hack the Audience 2026** Official Project Repository  
-> **Team Name:** 오락실 (Extriver 공식 등록 팀명)  
+> **Project & Team Name:** SooGood  
 > **Target Creator:** 러브수 (LoveSoo - @lovesoostrong / @lovesoooffical)  
-> **Project / Brand Candidates:** Portal to Korea · SooGood (Soo's K-Pantry)  
 > **Infrastructure & DevOps:** Render Optimized
 
 ---
 
 ## 📌 Project Overview
-*Portal to Korea*는 러브수의 75만 글로벌 팬덤(타깃 가설: 공식 패널 채널별 주변분포 기반 미국 25~44세 여성)을 위한 **숏츠 기반의 K-Food & K-Culture 큐레이션 및 커머스 플랫폼**입니다.
+*SooGood*은 러브수의 75만 글로벌 팬덤(타깃 가설: 공식 패널 채널별 주변분포 기반 미국 25~44세 여성)을 위한 **숏츠 기반의 K-Food & K-Culture 큐레이션 및 커머스 플랫폼**입니다.
 복잡하고 정적인 텍스트 상세페이지 대신 15초 직관적인 숏츠 영상을 전면에 배치하고, 클릭 시 전체 레시피와 FDA 기준 영양·성분 분석을 제공하는 하이브리드 UX를 지향합니다.
 
 ---

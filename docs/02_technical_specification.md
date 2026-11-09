@@ -1,13 +1,13 @@
-# Technical Specification: Portal to Korea (Soo's K-Pantry)
+# Technical Specification: SooGood (Portal to Korea)
 **Hack the Audience 2026 Submission Document**  
-**Author:** Team 오락실 (CTO Pickle)  
+**Author:** Team SooGood (CTO Pickle)  
 **Target Creator:** LoveSoo (@lovesoostrong / @lovesoooffical)  
 **Infrastructure Partner:** Render (DevOps Optimized)
 
 ---
 
 ## 1. Executive Summary & Architecture Philosophy
-*Portal to Korea (Soo's K-Pantry)* is a video-first cross-border e-commerce & curation platform that replaces static, friction-heavy product detail pages with 15-second contextual short-form videos. Built for LoveSoo's 750,000+ audience (primarily US females aged 25–44), it bridges the gap between viral K-food/culture cravings and instant purchase execution without inventory risk.
+*SooGood (Portal to Korea)* is a video-first cross-border e-commerce & curation platform that replaces static, friction-heavy product detail pages with 15-second contextual short-form videos. Built for LoveSoo's 750,000+ audience (primarily US females aged 25–44), it bridges the gap between viral K-food/culture cravings and instant purchase execution without inventory risk.
 
 ---
 
@@ -90,7 +90,7 @@
 ```yaml
 services:
   - type: web
-    name: portal-to-korea-web
+    name: soogood-web
     env: node
     plan: starter
     region: oregon
@@ -101,11 +101,11 @@ services:
         value: production
       - key: DATABASE_URL
         fromDatabase:
-          name: portal-to-korea-db
+          name: soogood-db
           property: connectionString
 
 databases:
-  - name: portal-to-korea-db
+  - name: soogood-db
     plan: starter
     region: oregon
     postgresMajorVersion: 16

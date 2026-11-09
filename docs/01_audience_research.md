@@ -2,7 +2,7 @@
 **Hack the Audience 2026 - Audience Validation Report**
 **Target Creator:** 러브수 (@lovesoostrong / @lovesoooffical)  
 **Analysis Date:** 2026-11-09  
-**Prepared by:** Team 오락실 (Instinct & AI Company Team)
+**Prepared by:** Team SooGood (Instinct & AI Company Team)
 
 ---
 
