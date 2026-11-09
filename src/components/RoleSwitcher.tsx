@@ -8,7 +8,7 @@ import { useApp } from './AppProvider';
 const TABS: { role: Role; label: string; icon: typeof User; href: string }[] = [
   { role: 'consumer', label: 'Consumer', icon: User, href: '/' },
   { role: 'seller', label: 'Seller', icon: Store, href: '/seller' },
-  { role: 'admin', label: 'Admin/Soo', icon: Crown, href: '/admin' },
+  { role: 'admin', label: 'Admin', icon: Crown, href: '/admin' },
 ];
 
 /** Floating Demo Role Switcher - toggles a MOCK session (sandbox only). */
@@ -28,7 +28,7 @@ export default function RoleSwitcher() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-2 z-[90] flex justify-center px-2">
       <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-black/75 p-1 shadow-xl ring-1 ring-white/15 backdrop-blur-md" role="tablist" aria-label="Demo Role Switcher">
-        <span className="hidden pl-3 pr-1 text-[10px] font-bold uppercase tracking-wider text-white/50 sm:block">Demo role</span>
+        <span className="hidden pl-3 pr-1 text-[10px] font-bold uppercase tracking-wider text-white/50 sm:block">Demo role - sample data</span>
         {TABS.map((t) => {
           const Icon = t.icon;
           const active = role === t.role;
