@@ -23,7 +23,7 @@
 2. [**02. Technical Specification & System Architecture (기술 문서)**](docs/02_technical_specification.md)
    - Next.js 14 App Router + Tailwind CSS + PostgreSQL 풀스택 스택
    - Video-First Feed Engine & Interactive Bottom-Sheet 구조
-   - AI 성분 분석 및 FDA Compliance 파이프라인
+   - 규칙 기반 영문 성분 초안 엔진 (LLM stand-in) 및 Big-9 알레르겐 교차 확인 보조
    - Render Blueprint (`render.yaml`) 인프라 및 확장성 설계
 
 3. [**03. Business Model Specification (비즈니스 모델)**](docs/03_business_model.md)
@@ -42,13 +42,13 @@
 
 | Route | Role | What it does |
 |---|---|---|
-| `/` | 👤 Consumer | 9:16 vertical shorts feed (scroll-snap), sliding Recipe / English-ingredient / US-alternative bottom sheet, mock **Buy Now** ("Demo Order Successful! (모의 주문 완료)") + Amazon outlink |
-| `/seller` | 🏪 Seller | Product form (metadata + shorts link), **AI English ingredient draft** preview (Big-9 allergen cross-check), my-products status: `Draft → In Review → Published` |
-| `/admin` | 👑 Admin / Soo | Review queue with compliance checklist, **Approve / Reject**, **[Verified by Soo]** toggle. Approved products appear in the consumer feed immediately |
+| `/` | 👤 Consumer | 9:16 vertical shorts feed (scroll-snap), sliding Recipe / English-ingredient / US-alternative bottom sheet, price display + optional seller-supplied external store link. No order/payment flow |
+| `/seller` | 🏪 Seller | Product form (metadata + shorts link), **rule-based English ingredient draft** preview (Big-9 allergen cross-check aid, reviewable draft - not a compliance determination), my-products status: `Draft → In Review → Published` |
+| `/admin` | 👑 Admin (operator) | Review queue with compliance checklist, **Approve / Reject / Unpublish**. Approval = operator review only (not a creator endorsement or certification). Approved products appear in the consumer feed immediately |
 
-**Demo Role Switcher** - floating top bar `[👤 Consumer] [🏪 Seller] [👑 Admin/Soo]`. It only toggles an httpOnly *mock-session* cookie (`/api/session`) in the sandbox; set `DEMO_MODE=false` to disable it. All authorization is enforced server-side in the route handlers (`src/lib/auth.ts`): sellers are bound to their own `vendorId` (other vendors' records return 404), admin endpoints return 403 to everyone else.
+**Demo Role Switcher** - floating top bar `[👤 Consumer] [🏪 Seller] [👑 Admin]`. Sandbox only: it asks `/api/session` for an **HMAC-signed** httpOnly demo cookie (hand-forged role cookies are rejected); set `DEMO_MODE=false` to disable it - then no login exists by design. This is not production authentication: self-selected sample sessions over in-memory sample data only. All authorization is enforced server-side in the route handlers (`src/lib/auth.ts`): sellers are bound to their own `vendorId` (other vendors' records return 404), admin endpoints return 403 to everyone else.
 
-**Out of scope (by design):** PG / payments / settlement. Seed data: 통배추 김치, 태양초 고추장, 꿀고구마, 참기름 (+ one `In Review` seller item for the demo).
+**Out of scope (by design):** PG / payments / settlement / mock orders. Seed data: 통배추 김치, 태양초 고추장, 꿀고구마, 참기름 (+ one `In Review` seller item for the demo).
 
 > The datastore is an in-memory sandbox store (`src/lib/store.ts`) - data resets on restart. It is isolated behind one module so it can be swapped for Prisma + Render PostgreSQL (see docs/02).
 
@@ -62,10 +62,10 @@ npm run build && npm start
 ### Deploy on Render (Docker, Blueprint)
 This project is built for **Render** (not Cloudflare). `Dockerfile` is a Next.js `standalone` multi-stage build that binds `0.0.0.0:${PORT:-3000}`; `render.yaml` is the Render Blueprint.
 1. Render Dashboard -> **New -> Blueprint** -> select this repo -> **Apply**.
-2. Health check: `/api/health`. Optional env: `DEMO_MODE` (`true` by default).
+2. Health check: `/api/health`. Optional env: `DEMO_MODE` (`true` by default), `DEMO_SECRET` (stable demo-cookie signing secret; random per boot if unset).
 
 ### 60-second judge walkthrough
-1. `/` - swipe the feed, open **Recipe**, hit **Buy Now**.
-2. Switch to **Seller** - *Use sample* -> **AI: Generate** -> **Submit for review**.
-3. Switch to **Admin/Soo** - **Approve** it, toggle **Verified by Soo**.
+1. `/` - swipe the feed, open **Recipe** and the detail sheet.
+2. Switch to **Seller** - *Use sample* -> **Generate English ingredient draft** -> **Submit for review**.
+3. Switch to **Admin** - **Approve** it.
 4. Switch back to **Consumer** - the new product is live in the feed.
