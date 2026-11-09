@@ -56,7 +56,7 @@
 
 ### Module 3: Rule-based English Ingredient Draft Engine (LLM stand-in)
 - 한국어 원재료명 → 약 75개 용어의 결정적 사전 기반 영문 초안 + FDA Big-9 알레르겐 교차 확인 **보조** + 배지/영양/레시피 초안.
-- 생성물은 **셀러가 검토·수정하는 초안**이다. 번역 누락은 `[Needs translation]`로 표시되고 그대로는 심사 제출이 차단된다. FDA 적합·안전·인증을 보장하지 않는다. 실제 LLM 연동은 향후 후보.
+- 생성물은 **셀러가 검토·수정하는 초안**이다. 번역 누락은 `[Needs translation]`로 표시되며 신규등록 화면에서 수정 안내를 한다. 서버 API의 초안 검사는 완전한 내용·안전성 검증이 아니므로 운영자 검토가 필요하다. FDA 적합·안전·인증을 보장하지 않는다. 실제 LLM 연동은 향후 후보.
 
 ### Module 4: RBAC & Demo Session Scope
 1. **Consumer**: 공개 피드 열람 전용.
