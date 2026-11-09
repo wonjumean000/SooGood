@@ -9,6 +9,9 @@
 ## 1. Executive Summary & Architecture Philosophy
 *SooGood (Portal to Korea)* is a video-first cross-border e-commerce & curation platform that replaces static, friction-heavy product detail pages with 15-second contextual short-form videos. Built for LoveSoo's 750,000+ audience (primarily US females aged 25–44), it bridges the gap between viral K-food/culture cravings and instant purchase execution without inventory risk.
 
+**MVP Scope Boundary:**  
+To maximize stability and ensure rapid delivery within the hackathon timeframe, **complex payment gateways (PG) and financial settlement engines are intentionally excluded from the initial interactive MVP**. Instead, the platform focuses on robust **Role-Based Access Control (RBAC)** across three distinct account tiers (Consumer, Seller, Admin), featuring a seamless **Demo Role Switcher** for Extriver judges and LoveSoo to evaluate the complete end-to-end journey in under 60 seconds.
+
 ---
 
 ## 2. Tech Stack Overview
@@ -64,9 +67,13 @@
 - Automated translation and safety verification engine for Korean food manufacturers.
 - Ingestion of Korean food ingredient lists (식품위생법 표기사항) $\rightarrow$ LLM extraction into structured JSON $\rightarrow$ Cross-referencing against FDA allergen list (Big 9 allergens: Milk, Eggs, Fish, Crustacean shellfish, Tree nuts, Peanuts, Wheat, Soybeans, Sesame).
 
-### Module 4: Zero-Inventory Multi-Vendor Architecture
-- In initial phase, catalog is seeded with LoveSoo's verified pantry staples (Kimchi, Gochujang, Sweet Potatoes).
-- Backend is pre-architected with `Vendor`, `InventorySync`, and `Payout` schemas, allowing domestic Korean brands to register products, upload compliance docs, and fulfill orders via Amazon MCF or direct air-courier.
+### Module 4: Zero-Inventory Multi-Vendor Architecture & RBAC Scope
+- **Interactive Role-Based Access Control (RBAC)**:
+  1. **Consumer View**: Vertical 9:16 shorts feed, bottom-sheet recipe/ingredient details, mock checkout toast ("Demo Order Successful") or Amazon affiliate outlink.
+  2. **Seller Dashboard**: Product metadata input form, short-form video embed link, AI English nutrition draft generator, and submission queue (`Draft` $\rightarrow$ `In Review` $\rightarrow$ `Published`).
+  3. **Admin / Creator Console**: Approval/rejection interface for LoveSoo and operations team, badge assignment (`Verified by Soo`), and catalog curation.
+- **Judge-Friendly Demo Role Switcher**:
+  - Global floating header toggle: `[👤 Consumer] [🏪 Seller] [👑 Admin/Soo]` allowing evaluators to switch perspectives instantly without re-authenticating.
 
 ---
 
