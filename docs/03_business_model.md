@@ -2,7 +2,7 @@
 **Hack the Audience 2026 - Business Model v1**  
 **Target Creator:** LoveSoo (@lovesoostrong / @lovesoooffical)  
 **Author:** Team SooGood (Instinct & AI Company Team)  
-**Status:** Proposal Draft (미확정 제안 설계 - 코드·배포·과금·셀러 접촉 미착수 상태)
+**Status:** Proposal Draft (미확정 사업 제안 - 샘플 데모 구현은 존재하며 과금·셀러 접촉은 실행하지 않음. 실제 배포 상태는 별도 확인 필요)
 
 ---
 
