@@ -8,16 +8,15 @@ import { buildSeed } from './seed';
 
 interface Db {
   products: Product[];
-  orders: { id: string; productId: string; qty: number; at: string }[];
 }
 
 const g = globalThis as unknown as { __soogood_db?: Db };
 
 export function db(): Db {
-  if (!g.__soogood_db) g.__soogood_db = { products: buildSeed(), orders: [] };
+  if (!g.__soogood_db) g.__soogood_db = { products: buildSeed() };
   return g.__soogood_db;
 }
 
 export function resetDb() {
-  g.__soogood_db = { products: buildSeed(), orders: [] };
+  g.__soogood_db = { products: buildSeed() };
 }
