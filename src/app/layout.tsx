@@ -5,7 +5,7 @@ import RoleSwitcher from '@/components/RoleSwitcher';
 
 export const metadata: Metadata = {
   title: 'SooGood - Portal to Korea',
-  description: 'Shop K-Food through 15-second shorts. Recipes and FDA-style English ingredient info, curated by LoveSoo.',
+  description: 'K-Food discovery through short-form video. Recipes and rule-based English ingredient drafts with operator review. Demo sandbox with sample data.',
   icons: { icon: '/favicon.svg' },
 };
 
