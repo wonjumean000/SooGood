@@ -2,23 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, ExternalLink, Heart, Loader2, ShoppingCart, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, ExternalLink, Heart, Loader2, Volume2, VolumeX } from 'lucide-react';
 import { Product } from '@/lib/types';
 import { useApp } from './AppProvider';
 import ProductMedia from './ProductMedia';
-import VerifiedBadge from './VerifiedBadge';
 import DetailSheet from './DetailSheet';
 
 type PublicProduct = Omit<Product, 'koreanIngredientsRaw' | 'reviewNote' | 'warnings'>;
 
 export default function Feed() {
-  const { toast, role } = useApp();
+  const { role } = useApp();
   const [items, setItems] = useState<PublicProduct[] | null>(null);
   const [active, setActive] = useState(0);
   const [muted, setMuted] = useState(true);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const [sheet, setSheet] = useState<PublicProduct | null>(null);
-  const [buying, setBuying] = useState<string | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
 
   const load = useCallback(() => {
@@ -31,18 +29,6 @@ export default function Feed() {
   const onScroll = () => {
     const el = scroller.current;
     if (el) setActive(Math.round(el.scrollTop / el.clientHeight));
-  };
-
-  const buy = async (p: PublicProduct) => {
-    setBuying(p.id);
-    try {
-      const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ productId: p.id, qty: 1 }) });
-      const d = await r.json();
-      if (r.ok) toast(d.message, 'success');
-      else toast('Order failed: product unavailable.', 'error');
-    } finally {
-      setBuying(null);
-    }
   };
 
   if (!items) return <div className="flex h-[100dvh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-soo-400" /></div>;
@@ -58,7 +44,6 @@ export default function Feed() {
 
               <div className="absolute left-4 top-16 flex flex-col items-start gap-2">
                 <span className="rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold backdrop-blur">{idx + 1} / {items.length} - {p.category}</span>
-                {p.verifiedBySoo && <VerifiedBadge />}
               </div>
 
               <div className="absolute bottom-[92px] right-3 flex flex-col items-center gap-4">
@@ -75,17 +60,17 @@ export default function Feed() {
               </div>
 
               <div className="absolute inset-x-0 bottom-0 space-y-2 p-4 pb-5 pr-20">
-                <p className="text-xs font-semibold text-white/70">@lovesoostrong pick - {p.vendorName}</p>
+                <p className="text-xs font-semibold text-white/70">{p.vendorName}</p>
                 <h2 className="text-xl font-extrabold leading-tight">{p.nameEn}</h2>
                 <p className="line-clamp-2 text-sm text-white/85">{p.caption}</p>
                 <p className="text-xs text-amber-200">{p.hashtags.map((h) => `#${h}`).join(' ')}</p>
-                <div className="flex gap-2 pt-1">
-                  <button onClick={() => buy(p)} disabled={buying === p.id} className="btn flex-1 bg-soo-500 text-white shadow-lg hover:bg-soo-600" data-testid="buy-now">
-                    {buying === p.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />} Buy Now - ${p.priceUsd.toFixed(2)}
-                  </button>
-                  <a href={p.amazonUrl || 'https://www.amazon.com'} target="_blank" rel="noopener noreferrer" className="btn bg-white/95 text-stone-900 hover:bg-white" aria-label="Buy on Amazon">
-                    <ExternalLink className="h-4 w-4" /> Amazon
-                  </a>
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="rounded-xl bg-black/50 px-3 py-2 text-sm font-extrabold backdrop-blur">${p.priceUsd.toFixed(2)}</span>
+                  {p.purchaseUrl && (
+                    <a href={p.purchaseUrl} target="_blank" rel="noopener noreferrer" className="btn bg-white/95 text-stone-900 hover:bg-white" aria-label="Open seller's store link">
+                      <ExternalLink className="h-4 w-4" /> Seller store
+                    </a>
+                  )}
                 </div>
                 <button onClick={() => setSheet(p)} className="w-full rounded-xl bg-white/15 py-2 text-xs font-bold backdrop-blur hover:bg-white/25">View Full Recipe &amp; Ingredients</button>
               </div>
@@ -94,7 +79,10 @@ export default function Feed() {
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-14 flex justify-center">
-          <Link href="/" className="pointer-events-auto text-sm font-black tracking-tight drop-shadow">Soo<span className="text-soo-400">Good</span> <span className="text-[10px] font-semibold text-white/60">Portal to Korea</span></Link>
+          <span className="pointer-events-auto text-center">
+            <Link href="/" className="text-sm font-black tracking-tight drop-shadow">Soo<span className="text-soo-400">Good</span> <span className="text-[10px] font-semibold text-white/60">Portal to Korea</span></Link>
+            <span className="block text-[9px] font-bold uppercase tracking-wider text-white/50">Demo sandbox - sample data, no real orders</span>
+          </span>
         </div>
 
         {sheet && <DetailSheet p={sheet} onClose={() => setSheet(null)} />}
