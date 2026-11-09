@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { background: #0c0a09; color: #fff; -webkit-tap-highlight-color: transparent; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.feed-scroll { scroll-snap-type: y mandatory; overscroll-behavior: contain; }
+.feed-item { scroll-snap-align: start; scroll-snap-stop: always; }
+.light-page { background: #fff8ef; color: #1f1a17; }
+.input { @apply w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder-stone-400 outline-none focus:border-soo-500 focus:ring-2 focus:ring-soo-200; }
+.btn { @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply bg-soo-500 text-white hover:bg-soo-600; }
+.btn-ghost { @apply border border-stone-300 bg-white text-stone-700 hover:bg-stone-50; }

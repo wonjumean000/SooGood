@@ -35,3 +35,37 @@
    - 결제/정산 제외 및 기능 완성 중심 범위 확정
    - 3대 계정 유형(Consumer, Seller, Admin) 권한 및 화면 흐름
    - 심사용 Demo Role Switcher 격리 원칙 및 완료 기준(DoD)
+
+---
+
+## 🚀 Interactive Prototype (Next.js 14 + Tailwind + Lucide + TypeScript)
+
+| Route | Role | What it does |
+|---|---|---|
+| `/` | 👤 Consumer | 9:16 vertical shorts feed (scroll-snap), sliding Recipe / English-ingredient / US-alternative bottom sheet, mock **Buy Now** ("Demo Order Successful! (모의 주문 완료)") + Amazon outlink |
+| `/seller` | 🏪 Seller | Product form (metadata + shorts link), **AI English ingredient draft** preview (Big-9 allergen cross-check), my-products status: `Draft → In Review → Published` |
+| `/admin` | 👑 Admin / Soo | Review queue with compliance checklist, **Approve / Reject**, **[Verified by Soo]** toggle. Approved products appear in the consumer feed immediately |
+
+**Demo Role Switcher** - floating top bar `[👤 Consumer] [🏪 Seller] [👑 Admin/Soo]`. It only toggles an httpOnly *mock-session* cookie (`/api/session`) in the sandbox; set `DEMO_MODE=false` to disable it. All authorization is enforced server-side in the route handlers (`src/lib/auth.ts`): sellers are bound to their own `vendorId` (other vendors' records return 404), admin endpoints return 403 to everyone else.
+
+**Out of scope (by design):** PG / payments / settlement. Seed data: 통배추 김치, 태양초 고추장, 꿀고구마, 참기름 (+ one `In Review` seller item for the demo).
+
+> The datastore is an in-memory sandbox store (`src/lib/store.ts`) - data resets on restart. It is isolated behind one module so it can be swapped for Prisma + Render PostgreSQL (see docs/02).
+
+### Run locally
+```bash
+npm install
+npm run dev            # http://localhost:3000  (binds 0.0.0.0:${PORT:-3000})
+npm run build && npm start
+```
+
+### Deploy on Render (Docker, Blueprint)
+This project is built for **Render** (not Cloudflare). `Dockerfile` is a Next.js `standalone` multi-stage build that binds `0.0.0.0:${PORT:-3000}`; `render.yaml` is the Render Blueprint.
+1. Render Dashboard -> **New -> Blueprint** -> select this repo -> **Apply**.
+2. Health check: `/api/health`. Optional env: `DEMO_MODE` (`true` by default).
+
+### 60-second judge walkthrough
+1. `/` - swipe the feed, open **Recipe**, hit **Buy Now**.
+2. Switch to **Seller** - *Use sample* -> **AI: Generate** -> **Submit for review**.
+3. Switch to **Admin/Soo** - **Approve** it, toggle **Verified by Soo**.
+4. Switch back to **Consumer** - the new product is live in the feed.
