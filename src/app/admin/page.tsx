@@ -1,10 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { BadgeCheck, CheckCircle2, Eye, Loader2, XCircle } from 'lucide-react';
+import { CheckCircle2, Eye, Loader2, XCircle } from 'lucide-react';
 import PortalShell from '@/components/PortalShell';
 import StatusBadge from '@/components/StatusBadge';
-import VerifiedBadge from '@/components/VerifiedBadge';
 import { useApp } from '@/components/AppProvider';
 import { Product, ProductStatus } from '@/lib/types';
 
@@ -13,7 +12,7 @@ const FILTERS: (ProductStatus | 'All')[] = ['In Review', 'Published', 'Rejected'
 
 export default function AdminPage() {
   return (
-    <PortalShell need="admin" title="Admin / Creator Console" subtitle="Review seller submissions, approve or reject, and award the [Verified by Soo] badge.">
+    <PortalShell need="admin" title="Admin Console" subtitle="Review seller submissions and approve or reject them. Approval means an operator reviewed the listing - it is not a creator endorsement or a regulatory certification.">
       <AdminInner />
     </PortalShell>
   );
@@ -76,7 +75,7 @@ function AdminInner() {
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="text-3xl">{p.emoji}</span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2"><b className="truncate">{p.nameEn}</b>{p.verifiedBySoo && <VerifiedBadge />}</div>
+                    <div className="flex flex-wrap items-center gap-2"><b className="truncate">{p.nameEn}</b></div>
                     <div className="text-xs text-stone-500">{p.nameKo} - {p.vendorName} - ${p.priceUsd.toFixed(2)}</div>
                   </div>
                   <StatusBadge status={p.status} />
@@ -89,15 +88,9 @@ function AdminInner() {
                     <button className="btn !py-1.5 bg-red-600 text-xs text-white hover:bg-red-700" disabled={busy !== null} onClick={() => act(p, 'reject', 'Rejected - seller notified.', note)} data-testid="reject"><XCircle className="h-3.5 w-3.5" /> Reject</button>
                   </>}
                   {p.status === 'Rejected' && <button className="btn !py-1.5 bg-emerald-600 text-xs text-white" onClick={() => act(p, 'approve', 'Approved after re-evaluation.')}>Approve anyway</button>}
-                  {p.status === 'Published' && <>
-                    <label className="flex cursor-pointer items-center gap-2 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
-                      <BadgeCheck className="h-4 w-4" /> Verified by Soo
-                      <button role="switch" aria-checked={p.verifiedBySoo} aria-label="Toggle Verified by Soo" data-testid="verified-toggle" onClick={() => act(p, 'toggleVerified', p.verifiedBySoo ? 'Badge removed' : '[Verified by Soo] badge awarded')} className={`relative h-5 w-9 rounded-full transition ${p.verifiedBySoo ? 'bg-amber-500' : 'bg-stone-300'}`}>
-                        <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${p.verifiedBySoo ? 'left-[18px]' : 'left-0.5'}`} />
-                      </button>
-                    </label>
+                  {p.status === 'Published' && (
                     <button className="btn btn-ghost !py-1.5 text-xs" onClick={() => act(p, 'unpublish', 'Unpublished - back to In Review')}>Unpublish</button>
-                  </>}
+                  )}
                 </div>
 
                 {p.status === 'In Review' && (
