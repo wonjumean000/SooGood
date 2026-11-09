@@ -9,7 +9,7 @@ import { CATEGORIES, Category, Product, ProductContent } from '@/lib/types';
 
 const SAMPLE = '고구마, 들기름, 소금, 참깨, 간장';
 
-const emptyForm = { nameKo: '', nameEn: '', category: 'Sauces & Pastes' as Category, priceUsd: '12.99', amazonUrl: '', videoUrl: '', caption: '', koreanIngredientsRaw: '' };
+const emptyForm = { nameKo: '', nameEn: '', category: 'Sauces & Pastes' as Category, priceUsd: '12.99', purchaseUrl: '', videoUrl: '', caption: '', koreanIngredientsRaw: '' };
 
 export default function SellerPage() {
   return (
@@ -45,7 +45,7 @@ function SellerInner() {
     setBusy(null);
     if (!r.ok) return toast('Draft generation failed.', 'error');
     setDraft((await r.json()).draft);
-    toast('AI English ingredient draft ready - please review.', 'success');
+    toast('English ingredient draft ready - please review before submitting.', 'success');
   };
 
   const save = async (submit: boolean) => {
@@ -80,22 +80,22 @@ function SellerInner() {
   const editIng = (i: number, en: string) => setDraft((d) => d && { ...d, ingredients: d.ingredients.map((x, k) => (k === i ? { ...x, en, needsReview: !en.trim() || /^\[Needs/.test(en) } : x)) });
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <section className="min-w-0 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
         <h2 className="mb-4 flex items-center gap-2 text-lg font-extrabold"><PackagePlus className="h-5 w-5 text-soo-500" /> New product</h2>
         <div className="space-y-3">
-          <div className="grid grid-cols-2 gap-3">
-            <label className="text-xs font-bold text-stone-600">Name (Korean)<input className="input mt-1" value={form.nameKo} onChange={set('nameKo')} placeholder="예: 들기름 김" /></label>
-            <label className="text-xs font-bold text-stone-600">Name (English) *<input className="input mt-1" value={form.nameEn} onChange={set('nameEn')} placeholder="Perilla Oil Seaweed" data-testid="name-en" /></label>
+          <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0">
+            <label className="block min-w-0 text-xs font-bold text-stone-600">Name (Korean)<input className="input mt-1" value={form.nameKo} onChange={set('nameKo')} placeholder="예: 들기름 김" /></label>
+            <label className="block min-w-0 text-xs font-bold text-stone-600">Name (English) *<input className="input mt-1" value={form.nameEn} onChange={set('nameEn')} placeholder="Perilla Oil Seaweed" data-testid="name-en" /></label>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="text-xs font-bold text-stone-600">Category
+          <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0">
+            <label className="block min-w-0 text-xs font-bold text-stone-600">Category
               <select className="input mt-1" value={form.category} onChange={set('category')}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
             </label>
-            <label className="text-xs font-bold text-stone-600">Price (USD)<input className="input mt-1" type="number" min="0" step="0.01" value={form.priceUsd} onChange={set('priceUsd')} /></label>
+            <label className="block min-w-0 text-xs font-bold text-stone-600">Price (USD)<input className="input mt-1" type="number" min="0" step="0.01" value={form.priceUsd} onChange={set('priceUsd')} /></label>
           </div>
           <label className="block text-xs font-bold text-stone-600">Shorts video link (mp4 / YouTube Shorts)<input className="input mt-1" value={form.videoUrl} onChange={set('videoUrl')} placeholder="https://youtube.com/shorts/..." /></label>
-          <label className="block text-xs font-bold text-stone-600">Purchase link (Amazon)<input className="input mt-1" value={form.amazonUrl} onChange={set('amazonUrl')} placeholder="https://www.amazon.com/dp/..." /></label>
+          <label className="block text-xs font-bold text-stone-600">External purchase link (optional)<input className="input mt-1" value={form.purchaseUrl} onChange={set('purchaseUrl')} placeholder="https://your-shop.example/item/..." /></label>
           <label className="block text-xs font-bold text-stone-600">Feed caption<textarea className="input mt-1" rows={2} maxLength={300} value={form.caption} onChange={set('caption')} placeholder="One catchy line for the shorts card" /></label>
           <label className="block text-xs font-bold text-stone-600">
             <span className="flex items-center justify-between">Korean ingredient list (원재료명) *
@@ -105,7 +105,7 @@ function SellerInner() {
           </label>
 
           <button className="btn w-full bg-gradient-to-r from-violet-600 to-soo-500 text-white" onClick={generate} disabled={busy !== null} data-testid="gen-draft">
-            {busy === 'draft' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} {busy === 'draft' ? 'Generating English draft...' : 'AI: Generate English ingredient draft'}
+            {busy === 'draft' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} {busy === 'draft' ? 'Generating English draft...' : 'Generate English ingredient draft (rule-based demo)'}
           </button>
           <div className="flex gap-2">
             <button className="btn btn-ghost flex-1" onClick={() => save(false)} disabled={busy !== null}>Save as Draft</button>
@@ -116,9 +116,10 @@ function SellerInner() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section className="min-w-0 space-y-6">
         <div className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-stone-200" data-testid="draft-preview">
-          <h2 className="mb-3 flex items-center gap-2 text-lg font-extrabold"><Sparkles className="h-5 w-5 text-violet-500" /> AI draft preview</h2>
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-extrabold"><Sparkles className="h-5 w-5 text-violet-500" /> English draft preview</h2>
+        <p className="mb-3 rounded-lg bg-stone-100 p-2 text-[11px] text-stone-500">Generated by a deterministic rule engine (~75-term demo dictionary, LLM stand-in). It is a reviewable draft only - not a compliance, allergy-safety or regulatory determination.</p>
           {!draft ? (
             <p className="rounded-xl bg-stone-100 p-4 text-sm text-stone-500">Enter Korean ingredients and click <b>Generate</b>. You can edit each English name before submitting.</p>
           ) : (
@@ -132,7 +133,7 @@ function SellerInner() {
                   {draft.ingredients.map((i, k) => (
                     <li key={k} className="flex items-center gap-2">
                       <span className="w-24 shrink-0 truncate text-xs text-stone-400">{i.ko}</span>
-                      <input className={`input py-1 ${i.needsReview ? 'border-red-400 bg-red-50' : ''}`} value={i.en} onChange={(e) => editIng(k, e.target.value)} />
+                      <input className={`input min-w-0 py-1 ${i.needsReview ? 'border-red-400 bg-red-50' : ''}`} value={i.en} onChange={(e) => editIng(k, e.target.value)} />
                     </li>
                   ))}
                 </ul>
