@@ -267,7 +267,7 @@ export function generateDraft(input: {
 /** Admin-side compliance checklist (also used for the review queue). */
 export function complianceChecks(p: {
   videoUrl: string;
-  amazonUrl: string;
+  purchaseUrl: string;
   koreanIngredientsRaw: string;
   allergens: Allergen[];
   ingredients: IngredientLine[];
@@ -279,6 +279,6 @@ export function complianceChecks(p: {
     { ok: !p.ingredients.some((i) => i.needsReview), label: 'All ingredients translated' },
     { ok: missing.length === 0, label: missing.length ? `Allergen declaration missing: ${missing.join(', ')}` : 'Big-9 allergen declaration consistent' },
     { ok: !!p.videoUrl, label: 'Shorts video link attached' },
-    { ok: !!p.amazonUrl, label: 'Purchase / Amazon link attached' },
+    { ok: true, label: p.purchaseUrl ? 'External purchase link attached' : 'No external purchase link (optional)' },
   ];
 }
