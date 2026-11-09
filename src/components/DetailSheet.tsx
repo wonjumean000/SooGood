@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, ChefHat, Flame, Leaf, Lightbulb, ShieldCheck, Wheat, X, Clock } from 'lucide-react';
 import { Product } from '@/lib/types';
-import VerifiedBadge from './VerifiedBadge';
 
 type Tab = 'recipe' | 'ingredients' | 'swap';
 type PublicProduct = Omit<Product, 'koreanIngredientsRaw' | 'reviewNote' | 'warnings'>;
@@ -34,7 +33,6 @@ export default function DetailSheet({ p, onClose }: { p: PublicProduct; onClose:
           <div>
             <h2 className="text-lg font-extrabold leading-tight">{p.nameEn}</h2>
             <p className="text-xs text-stone-500">{p.nameKo} - by {p.vendorName}</p>
-            {p.verifiedBySoo && <VerifiedBadge className="mt-1.5" />}
           </div>
           <button onClick={onClose} className="rounded-full bg-stone-200 p-1.5 hover:bg-stone-300" aria-label="Close"><X className="h-4 w-4" /></button>
         </div>
