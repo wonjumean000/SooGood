@@ -37,6 +37,7 @@ export default function DetailSheet({ p, onClose }: { p: PublicProduct; onClose:
           <button onClick={onClose} className="rounded-full bg-stone-200 p-1.5 hover:bg-stone-300" aria-label="Close"><X className="h-4 w-4" /></button>
         </div>
 
+        <p className="mx-5 mb-2 rounded-lg bg-amber-50 p-2 text-[11px] text-amber-900">Sample ingredient and dietary hints only, not certifications or allergy-safety checks. Verify the original product label. Operator approval is not regulatory approval.</p>
         <div className="flex flex-wrap gap-1.5 px-5 pb-2">
           {chips.map((c) => (
             <span key={c.label} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${c.on ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-400 line-through'}`}>
