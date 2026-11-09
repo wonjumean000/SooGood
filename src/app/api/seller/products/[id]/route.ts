@@ -34,7 +34,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     const parsed = parseInput({ ...p, ...body, content: body.content ?? p });
     if (!parsed.ok) return NextResponse.json({ error: 'invalid', message: parsed.error }, { status: 400 });
     const v = parsed.value;
-    Object.assign(p, { nameKo: v.nameKo, nameEn: v.nameEn, category: v.category, priceUsd: v.priceUsd, amazonUrl: v.amazonUrl, videoUrl: v.videoUrl, caption: v.caption, koreanIngredientsRaw: v.koreanIngredientsRaw });
+    Object.assign(p, { nameKo: v.nameKo, nameEn: v.nameEn, category: v.category, priceUsd: v.priceUsd, purchaseUrl: v.purchaseUrl, videoUrl: v.videoUrl, caption: v.caption, koreanIngredientsRaw: v.koreanIngredientsRaw });
     if (v.content) Object.assign(p, { ingredients: v.content.ingredients, allergens: v.content.allergens, badges: v.content.badges, nutrition: v.content.nutrition, recipe: v.content.recipe, alternatives: v.content.alternatives, warnings: v.content.warnings });
   }
   p.updatedAt = new Date().toISOString();
