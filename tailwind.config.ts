@@ -12,6 +12,7 @@ const config: Config = {
       keyframes: {
         floaty: { '0%,100%': { transform: 'translateY(0) rotate(0deg)' }, '50%': { transform: 'translateY(-18px) rotate(6deg)' } },
         slideUp: { from: { transform: 'translateY(100%)' }, to: { transform: 'translateY(0)' } },
+        slideLeft: { from: { transform: 'translateX(100%)' }, to: { transform: 'translateX(0)' } },
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
         pop: { '0%': { transform: 'scale(.6)', opacity: '0' }, '60%': { transform: 'scale(1.15)' }, '100%': { transform: 'scale(1)', opacity: '1' } },
         toastIn: { from: { transform: 'translate(-50%, 20px)', opacity: '0' }, to: { transform: 'translate(-50%, 0)', opacity: '1' } },
@@ -19,6 +20,7 @@ const config: Config = {
       animation: {
         floaty: 'floaty 5s ease-in-out infinite',
         slideUp: 'slideUp .3s cubic-bezier(.2,.8,.2,1)',
+        slideLeft: 'slideLeft .3s cubic-bezier(.2,.8,.2,1)',
         fadeIn: 'fadeIn .2s ease-out',
         pop: 'pop .35s ease-out',
         toastIn: 'toastIn .25s ease-out',

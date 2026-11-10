@@ -261,6 +261,21 @@ export function generateDraft(input: {
     recipe: recipeFor(input.category, input.nameEn),
     alternatives: ALTERNATIVES[input.category] ?? ALTERNATIVES.Other,
     warnings,
+    substitutes: [],
+    spicyGuide: {
+      level: badges.spiceLevel,
+      label: badges.spiceLevel === 0 ? 'Zero Heat' : `Level ${badges.spiceLevel} Heat`,
+      firstTimerTip: 'Add butter, cream or cheese if the heat is too strong.',
+    },
+    tryGuide: {
+      difficulty: 'Easy',
+      prepTime: '5 min',
+      cookTime: '10 min',
+      servings: '1-2 servings',
+      toolsNeeded: ['Skillet', 'Chopsticks or spatula'],
+    },
+    corner: 'food',
+    situationalTags: ['all'],
   };
 }
 

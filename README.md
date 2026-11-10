@@ -1,14 +1,47 @@
-# SooGood (Portal to Korea)
+# K-Scene · SooGood (Portal to Korea)
 > **Hack the Audience 2026** Official Project Repository  
-> **Project & Team Name:** SooGood  
+> **Master Brand:** K-Scene (`kscene.xyz`) · **Lead Corner:** SooGood (K-Food)  
 > **Target Creator:** 러브수 (LoveSoo - @lovesoostrong / @lovesoooffical)  
-> **Infrastructure & DevOps:** Render Optimized
+> **Infrastructure & DevOps:** Render Optimized (Next.js 14 Docker Standalone)
 
 ---
 
-## 📌 Project Overview
-*SooGood*은 러브수의 75만 글로벌 팬덤(타깃 가설: 공식 패널 채널별 주변분포 기반 미국 25~44세 여성)을 위한 **숏츠 기반의 K-Food & K-Culture 큐레이션 및 커머스 플랫폼**입니다.
-복잡하고 정적인 텍스트 상세페이지 대신 15초 직관적인 숏츠 영상을 전면에 배치하고, 클릭 시 전체 레시피와 검토용 영문 성분 초안과 추정 영양 정보을 제공하는 하이브리드 UX를 지향합니다.
+## 📌 Project Overview & Brand Architecture
+*K-Scene*은 글로벌 Z세대와 한류 팬덤을 위한 **한국 라이프스타일 발견 및 행동 전환(Content-to-Action) 플랫폼**입니다.
+단순히 상품을 나열하거나 충동 구매를 강요하는 커머스를 넘어, **"숏폼 콘텐츠를 즐기다가 실제로 집에서 따라 해보고 싶어지는 곳"**을 지향합니다.
+
+### 🏛️ K-Scene 4대 코너 체계
+1. 🥢 **SooGood (K-Food)**: 본 프로젝트의 첫 번째 핵심 코너. 14초 숏폼 레시피 영상 보고 집에서 5분 만에 따라 만들기.
+2. 💄 **K-Glow (K-Beauty & Skincare)**: 올리브영 랭킹템, 시카/병풀 진정 루틴, 미국 현지 듀프(Dupe) 안내 및 루틴 저장.
+3. 📍 **K-Spots (Travel & Experience)**: 한강공원 즉석라면 조리기, 성수동 카페 투어, K-드라마 촬영지 좌표 및 주문 팁.
+4. 🎬 **K-Creators (Creator Collabs)**: 러브수를 비롯한 크리에이터들의 실전 꿀조합 레시피 & 바이럴 챌린지.
+
+---
+
+## 🌟 5대 핵심 차별화 기능 (Content-to-Action UX)
+
+1. **영상 → 따라 해보기 (Watch & Try-It-Yourself)**
+   - 숏츠를 보고 끝나는 게 아니라, 난이도·조리시간·주방도구 안내와 함께 **체크리스트형 단계별 조리 가이드** 제공.
+   - 요리하면서 스텝별로 체크(완료) 표시하며 쉽게 따라 할 수 있는 인터랙티브 UI.
+
+2. **해외 이용자를 위한 대체재 안내 (Local Substitutes)**
+   - *"우리 동네 마트에 이 재료가 없으면 뭘 쓰지?"*: 고추장 대체(스리라차+미소된장), 묵은지 대체(일반김치+식초) 등 검증된 대체재와 셰프 팁 제공.
+
+3. **정직한 맵기 척도 & 입문자 팁 (The Honest Heat Scale)**
+   - 스코빌 지수 기반 0(안 매움)~5단계 맵기 가이드.
+   - 초심자를 위한 맵기 중화 팁(치즈 한 장, 마요네즈, 버터 믹스)을 통해 실패 없는 첫 한식 도전 지원.
+
+4. **구매 대신 '나중에 해볼 것' 저장 (Saved Collections)**
+   - 결제창 대신 **"Save to Collection"** 버킷리스트 기능 탑재.
+   - *'첫 한식 도전'*, *'한국 여행 전 필수 맛보기'*, *'편의점 5분 야식'* 등 목적별 컬렉션에 원클릭 보관 (`localStorage` 영속화).
+
+5. **상황별 큐레이션 (Situational Curations)**
+   - 카테고리 구분을 넘어, 사용자 상황과 기분에 맞춘 실시간 칩 필터링:
+     - 🌟 All Curations
+     - 👶 Zero Heat Beginner (안 매운 한식 입문)
+     - 🏪 5-Min Convenience Store (편의점 재료로 만드는 한 끼)
+     - ✈️ Before You Fly to Seoul (한국 여행 전 필수 체크)
+     - 🌿 Vegan & Gluten-Free (식물성 전통 한식)
 
 ---
 

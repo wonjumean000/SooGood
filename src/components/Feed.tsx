@@ -2,11 +2,25 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, ExternalLink, Heart, Loader2, Volume2, VolumeX } from 'lucide-react';
-import { Product } from '@/lib/types';
+import {
+  Bookmark,
+  ChefHat,
+  ExternalLink,
+  Flame,
+  Heart,
+  Lightbulb,
+  Loader2,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  Layers,
+} from 'lucide-react';
+import { Corner, CORNERS, Product, SituationalTag, SITUATIONAL_TAGS } from '@/lib/types';
 import { useApp } from './AppProvider';
 import ProductMedia from './ProductMedia';
 import DetailSheet from './DetailSheet';
+import CollectionsModal, { getSavedCollections } from './CollectionsModal';
+import CollectionsDrawer from './CollectionsDrawer';
 
 type PublicProduct = Omit<Product, 'koreanIngredientsRaw' | 'reviewNote' | 'warnings'>;
 
@@ -17,75 +31,323 @@ export default function Feed() {
   const [muted, setMuted] = useState(true);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const [sheet, setSheet] = useState<PublicProduct | null>(null);
+  const [saveModalProduct, setSaveModalProduct] = useState<PublicProduct | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [savedCount, setSavedCount] = useState(0);
+
+  // K-Scene Master Brand & Corner Filter
+  const [selectedCorner, setSelectedCorner] = useState<Corner>('food');
+  // Situational Curation Filter
+  const [selectedTag, setSelectedTag] = useState<SituationalTag>('all');
+
   const scroller = useRef<HTMLDivElement>(null);
 
-  const load = useCallback(() => {
-    fetch('/api/products', { cache: 'no-store' }).then((r) => r.json()).then((d) => setItems(d.products));
+  const updateSavedCount = useCallback(() => {
+    const cols = getSavedCollections();
+    const uniqueIds = new Set<string>();
+    cols.forEach((c) => c.itemIds.forEach((id) => uniqueIds.add(id)));
+    setSavedCount(uniqueIds.size);
   }, []);
-  useEffect(() => { load(); const t = setInterval(load, 8000); return () => clearInterval(t); }, [load]);
-  // refresh immediately when the demo role changes (e.g. Admin just approved something)
-  useEffect(() => { load(); }, [role, load]);
+
+  const load = useCallback(() => {
+    fetch('/api/products', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => {
+        setItems(d.products);
+        updateSavedCount();
+      });
+  }, [updateSavedCount]);
+
+  useEffect(() => {
+    load();
+    const t = setInterval(load, 8000);
+    return () => clearInterval(t);
+  }, [load]);
+
+  useEffect(() => {
+    load();
+  }, [role, load]);
+
+  // Filter items based on selected corner & situational tag
+  const filteredItems = (items || []).filter((p) => {
+    // Corner match (if corner not specified on legacy items, default to food)
+    const itemCorner = p.corner || 'food';
+    const cornerMatch = selectedCorner === 'food' ? (itemCorner === 'food' || !p.corner) : itemCorner === selectedCorner;
+
+    // Situational tag match
+    if (selectedTag === 'all') return cornerMatch;
+    const itemTags = p.situationalTags || [];
+    return cornerMatch && itemTags.includes(selectedTag);
+  });
 
   const onScroll = () => {
     const el = scroller.current;
     if (el) setActive(Math.round(el.scrollTop / el.clientHeight));
   };
 
-  if (!items) return <div className="flex h-[100dvh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-soo-400" /></div>;
+  const currentProduct = filteredItems[active] || filteredItems[0];
+
+  if (!items) {
+    return (
+      <div className="flex h-[100dvh] items-center justify-center bg-stone-950">
+        <Loader2 className="h-8 w-8 animate-spin text-soo-400" />
+      </div>
+    );
+  }
 
   return (
     <main className="mx-auto flex h-[100dvh] w-full items-center justify-center bg-black sm:bg-stone-950">
-      <div className="relative h-full w-full overflow-hidden bg-black sm:aspect-[9/16] sm:h-[min(100dvh,900px)] sm:w-auto sm:rounded-[2rem] sm:ring-8 sm:ring-stone-800">
+      <div className="relative h-full w-full overflow-hidden bg-black sm:aspect-[9/16] sm:h-[min(100dvh,920px)] sm:w-auto sm:rounded-[2.5rem] sm:ring-8 sm:ring-stone-800 shadow-2xl">
+        
+        {/* TOP BRAND BAR: K-SCENE MASTER BRAND & SAVED DRAWER BUTTON */}
+        <header className="absolute inset-x-0 top-0 z-30 pt-3 px-4 pb-2 bg-gradient-to-b from-black/80 via-black/40 to-transparent backdrop-blur-[2px]">
+          <div className="flex items-center justify-between">
+            <div>
+              <Link href="/" className="flex items-center gap-1 text-sm font-black tracking-tight text-white drop-shadow">
+                <span className="bg-soo-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md mr-1">
+                  K-SCENE
+                </span>
+                Soo<span className="text-soo-400">Good</span>
+              </Link>
+              <p className="text-[9px] font-semibold tracking-wider text-white/60 uppercase">
+                Content-to-Action · Try at Home
+              </p>
+            </div>
+
+            <button
+              onClick={() => {
+                updateSavedCount();
+                setDrawerOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-black/60 border border-white/20 px-3 py-1.5 text-xs font-bold text-white backdrop-blur hover:bg-black/80 transition"
+              aria-label="Open my saved collections"
+            >
+              <Bookmark className="h-3.5 w-3.5 fill-soo-400 text-soo-400" />
+              <span>Saved</span>
+              <span className="rounded-full bg-soo-500 px-1.5 py-0.2 text-[10px] font-extrabold text-white">
+                {savedCount}
+              </span>
+            </button>
+          </div>
+
+          {/* K-SCENE CORNER SELECTOR TABS */}
+          <div className="mt-2 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            {CORNERS.map((c) => {
+              const isSelected = selectedCorner === c.id;
+              return (
+                <button
+                  key={c.id}
+                  onClick={() => {
+                    setSelectedCorner(c.id);
+                    setActive(0);
+                    if (scroller.current) scroller.current.scrollTop = 0;
+                  }}
+                  className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${
+                    isSelected
+                      ? 'bg-white text-stone-950 shadow-md'
+                      : 'bg-black/50 text-white/70 hover:text-white border border-white/10'
+                  }`}
+                >
+                  <span>{c.icon}</span>
+                  <span>{c.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* SITUATIONAL CURATIONS CHIPS */}
+          <div className="mt-1.5 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            {SITUATIONAL_TAGS.map((t) => {
+              const isSelected = selectedTag === t.id;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => {
+                    setSelectedTag(t.id);
+                    setActive(0);
+                    if (scroller.current) scroller.current.scrollTop = 0;
+                  }}
+                  className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold transition ${
+                    isSelected
+                      ? 'bg-soo-500 text-white border border-soo-400'
+                      : 'bg-stone-900/80 text-white/60 hover:text-white border border-white/10'
+                  }`}
+                >
+                  <span>{t.emoji}</span>
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </header>
+
+        {/* FEED SCROLLER */}
         <div ref={scroller} onScroll={onScroll} className="feed-scroll no-scrollbar h-full overflow-y-auto" data-testid="feed">
-          {items.length === 0 && <div className="flex h-full items-center justify-center p-8 text-center text-white/70">No published products yet. Switch to Seller &rarr; Admin to publish one.</div>}
-          {items.map((p, idx) => (
-            <section key={p.id} className="feed-item relative h-full w-full" data-testid="feed-card" aria-label={p.nameEn}>
-              <ProductMedia p={p} muted={muted} active={Math.abs(idx - active) === 0} />
+          {filteredItems.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white/70 space-y-3">
+              <span className="text-4xl">🔍</span>
+              <p className="text-sm font-bold text-white">No items found for this curation</p>
+              <p className="text-xs text-white/50 max-w-xs">
+                Switch back to &quot;All Curations&quot; or explore another K-Scene corner above!
+              </p>
+              <button
+                onClick={() => {
+                  setSelectedTag('all');
+                  setSelectedCorner('food');
+                }}
+                className="mt-2 rounded-xl bg-soo-500 px-4 py-2 text-xs font-bold text-white hover:bg-soo-600"
+              >
+                Reset Filter
+              </button>
+            </div>
+          ) : (
+            filteredItems.map((p, idx) => (
+              <section key={p.id} className="feed-item relative h-full w-full" data-testid="feed-card" aria-label={p.nameEn}>
+                <ProductMedia p={p} muted={muted} active={Math.abs(idx - active) === 0} />
 
-              <div className="absolute left-4 top-28 flex flex-col items-start gap-2">
-                <span className="rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold backdrop-blur">{idx + 1} / {items.length} - {p.category}</span>
-              </div>
+                {/* Right Floating Interaction Bar */}
+                <div className="absolute bottom-[108px] right-3 z-20 flex flex-col items-center gap-3.5">
+                  {/* Like */}
+                  <button
+                    onClick={() => setLiked((l) => ({ ...l, [p.id]: !l[p.id] }))}
+                    className="flex flex-col items-center text-[11px] font-bold text-white"
+                    aria-label="Like"
+                    aria-pressed={!!liked[p.id]}
+                  >
+                    <span className="rounded-full bg-black/50 p-2.5 backdrop-blur border border-white/10">
+                      <Heart className={`h-5 w-5 transition ${liked[p.id] ? 'scale-110 fill-soo-500 text-soo-500' : ''}`} />
+                    </span>
+                    <span className="text-[10px] mt-0.5">{(p.likes + (liked[p.id] ? 1 : 0)).toLocaleString()}</span>
+                  </button>
 
-              <div className="absolute bottom-[92px] right-3 z-10 flex flex-col items-center gap-4">
-                <button onClick={() => setLiked((l) => ({ ...l, [p.id]: !l[p.id] }))} className="flex flex-col items-center text-[11px] font-bold" aria-label="Like" aria-pressed={!!liked[p.id]}>
-                  <span className="rounded-full bg-black/40 p-3 backdrop-blur"><Heart className={`h-6 w-6 transition ${liked[p.id] ? 'scale-110 fill-soo-500 text-soo-500' : ''}`} /></span>
-                  {(p.likes + (liked[p.id] ? 1 : 0)).toLocaleString()}
-                </button>
-                <button onClick={() => setSheet(p)} className="flex flex-col items-center text-[11px] font-bold" aria-label="Recipe and ingredients">
-                  <span className="rounded-full bg-black/40 p-3 backdrop-blur"><BookOpen className="h-6 w-6" /></span>Recipe
-                </button>
-                <button onClick={() => setMuted((m) => !m)} className="flex flex-col items-center text-[11px] font-bold" aria-label={muted ? 'Unmute' : 'Mute'}>
-                  <span className="rounded-full bg-black/40 p-3 backdrop-blur">{muted ? <VolumeX className="h-6 w-6" /> : <Volume2 className="h-6 w-6" />}</span>{muted ? 'Muted' : 'Sound'}
-                </button>
-              </div>
+                  {/* Try It Recipe */}
+                  <button
+                    onClick={() => setSheet(p)}
+                    className="flex flex-col items-center text-[11px] font-bold text-white"
+                    aria-label="Try recipe at home"
+                  >
+                    <span className="rounded-full bg-black/50 p-2.5 backdrop-blur border border-white/10 text-soo-400">
+                      <ChefHat className="h-5 w-5" />
+                    </span>
+                    <span className="text-[10px] mt-0.5">Try It</span>
+                  </button>
 
-              <div className="absolute inset-x-0 bottom-0 space-y-2 p-4 pb-5 pr-20">
-                <p className="text-xs font-semibold text-white/70">{p.vendorName}</p>
-                <h2 className="text-xl font-extrabold leading-tight">{p.nameEn}</h2>
-                <p className="line-clamp-2 text-sm text-white/85">{p.caption}</p>
-                <p className="text-xs text-amber-200">{p.hashtags.map((h) => `#${h}`).join(' ')}</p>
-                <div className="flex items-center gap-2 pt-1">
-                  <span className="rounded-xl bg-black/50 px-3 py-2 text-sm font-extrabold backdrop-blur">${p.priceUsd.toFixed(2)}</span>
+                  {/* Save to Collection */}
+                  <button
+                    onClick={() => setSaveModalProduct(p)}
+                    className="flex flex-col items-center text-[11px] font-bold text-white"
+                    aria-label="Save for later"
+                  >
+                    <span className="rounded-full bg-soo-500/80 p-2.5 backdrop-blur border border-soo-400 text-white shadow-lg shadow-soo-500/20">
+                      <Bookmark className="h-5 w-5 fill-white" />
+                    </span>
+                    <span className="text-[10px] mt-0.5 font-extrabold text-soo-300">Save</span>
+                  </button>
+
+                  {/* Sound Toggle */}
+                  <button
+                    onClick={() => setMuted((m) => !m)}
+                    className="flex flex-col items-center text-[11px] font-bold text-white"
+                    aria-label={muted ? 'Unmute' : 'Mute'}
+                  >
+                    <span className="rounded-full bg-black/50 p-2.5 backdrop-blur border border-white/10">
+                      {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                    </span>
+                    <span className="text-[10px] mt-0.5">{muted ? 'Muted' : 'Sound'}</span>
+                  </button>
+                </div>
+
+                {/* Bottom Content Overlay */}
+                <div className="absolute inset-x-0 bottom-0 z-10 space-y-2 p-4 pb-6 pr-20 bg-gradient-to-t from-black via-black/70 to-transparent pt-12">
+                  <div className="flex items-center gap-1.5">
+                    <span className="rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
+                      {p.category}
+                    </span>
+                    <span className="text-xs font-medium text-white/70">{p.vendorName}</span>
+                  </div>
+
+                  <h2 className="text-xl font-black leading-tight text-white drop-shadow-sm">{p.nameEn}</h2>
+                  <p className="line-clamp-2 text-xs text-white/90 leading-relaxed">{p.caption}</p>
+
+                  {/* Substitute / Beginner Highlight Callout */}
+                  {p.substitutes && p.substitutes.length > 0 && (
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-300">
+                      <Lightbulb className="h-3 w-3 shrink-0" />
+                      <span className="truncate">US Dupe: {p.substitutes[0].substitute}</span>
+                    </div>
+                  )}
+
+                  {/* Dual Action Buttons */}
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      onClick={() => setSheet(p)}
+                      className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-soo-500 py-2.5 text-xs font-black text-white shadow-lg shadow-soo-500/20 hover:bg-soo-600 transition"
+                    >
+                      <ChefHat className="h-4 w-4" /> Try It at Home
+                    </button>
+                    <button
+                      onClick={() => setSaveModalProduct(p)}
+                      className="flex items-center justify-center gap-1 rounded-xl bg-white/15 px-3.5 py-2.5 text-xs font-bold text-white backdrop-blur hover:bg-white/25 transition"
+                    >
+                      <Bookmark className="h-3.5 w-3.5" /> Save
+                    </button>
+                  </div>
+
                   {p.purchaseUrl && (
-                    <a href={p.purchaseUrl} target="_blank" rel="noopener noreferrer" className="btn bg-white/95 text-stone-900 hover:bg-white" aria-label="Open seller's store link">
-                      <ExternalLink className="h-4 w-4" /> Seller store
-                    </a>
+                    <div className="pt-0.5">
+                      <a
+                        href={p.purchaseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[10px] text-white/60 hover:text-white transition"
+                      >
+                        <ExternalLink className="h-2.5 w-2.5" /> Optional: View original Korean seller store
+                      </a>
+                    </div>
                   )}
                 </div>
-                <button onClick={() => setSheet(p)} className="w-full rounded-xl bg-white/15 py-2 text-xs font-bold backdrop-blur hover:bg-white/25">View Full Recipe &amp; Ingredients</button>
-              </div>
-            </section>
-          ))}
+              </section>
+            ))
+          )}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-14 flex justify-center">
-          <span className="pointer-events-auto text-center">
-            <Link href="/" className="text-sm font-black tracking-tight drop-shadow">Soo<span className="text-soo-400">Good</span> <span className="text-[10px] font-semibold text-white/60">Portal to Korea</span></Link>
-            <span className="block text-[9px] font-bold uppercase tracking-wider text-white/50">Demo sandbox - sample data, no real orders</span>
-          </span>
-        </div>
+        {/* DETAIL SHEET (RECIPE, INGREDIENTS, SUBSTITUTES) */}
+        {sheet && (
+          <DetailSheet
+            p={sheet}
+            onClose={() => setSheet(null)}
+            onOpenSaveModal={(prod) => {
+              setSheet(null);
+              setSaveModalProduct(prod as PublicProduct);
+            }}
+          />
+        )}
 
-        {sheet && <DetailSheet p={sheet} onClose={() => setSheet(null)} />}
+        {/* SAVE TO COLLECTION MODAL */}
+        {saveModalProduct && (
+          <CollectionsModal
+            product={saveModalProduct as Product}
+            onClose={() => {
+              setSaveModalProduct(null);
+              updateSavedCount();
+            }}
+            onOpenDrawer={() => {
+              setDrawerOpen(true);
+            }}
+          />
+        )}
+
+        {/* SAVED COLLECTIONS BROWSER DRAWER */}
+        {drawerOpen && (
+          <CollectionsDrawer
+            products={(items || []) as Product[]}
+            onClose={() => setDrawerOpen(false)}
+            onSelectProduct={(prod) => {
+              setSheet(prod);
+              setDrawerOpen(false);
+            }}
+          />
+        )}
       </div>
     </main>
   );

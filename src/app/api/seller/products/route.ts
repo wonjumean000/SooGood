@@ -49,6 +49,21 @@ export async function POST(req: NextRequest) {
     likes: 0,
     createdAt: ts,
     updatedAt: ts,
+    corner: content.corner || 'food',
+    situationalTags: content.situationalTags || ['all'],
+    substitutes: content.substitutes || [],
+    spicyGuide: content.spicyGuide || {
+      level: content.badges.spiceLevel,
+      label: content.badges.spiceLevel === 0 ? 'Zero Heat' : `Level ${content.badges.spiceLevel} Heat`,
+      firstTimerTip: 'Add dairy or cheese to soften chili heat.',
+    },
+    tryGuide: content.tryGuide || {
+      difficulty: 'Easy',
+      prepTime: '5 min',
+      cookTime: '10 min',
+      servings: '1-2 servings',
+      toolsNeeded: ['Skillet', 'Spatula'],
+    },
     ...content,
   };
   db().products.unshift(product);
