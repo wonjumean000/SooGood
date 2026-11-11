@@ -100,16 +100,16 @@ export default function Feed() {
       <div className="relative h-full w-full overflow-hidden bg-black sm:aspect-[9/16] sm:h-[min(100dvh,920px)] sm:w-auto sm:rounded-[2.5rem] sm:ring-8 sm:ring-stone-800 shadow-2xl">
         
         {/* TOP BRAND BAR: K-SCENE MASTER BRAND & SAVED DRAWER BUTTON */}
-        <header className="absolute inset-x-0 top-0 z-30 pt-3 px-4 pb-2 bg-gradient-to-b from-black/80 via-black/40 to-transparent backdrop-blur-[2px]">
+        <header className="absolute inset-x-0 top-0 z-30 pt-3 px-4 pb-4 scrim-top">
           <div className="flex items-center justify-between">
             <div>
-              <Link href="/" className="flex items-center gap-1 text-sm font-black tracking-tight text-white drop-shadow">
-                <span className="bg-soo-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md mr-1">
+              <Link href="/" className="flex items-center gap-1.5 text-sm font-black tracking-tight text-white drop-shadow">
+                <span className="bg-soo-500 text-white text-[10px] font-black px-2 py-0.5 rounded-lg shadow-sm">
                   K-SCENE
                 </span>
-                Soo<span className="text-soo-400">Good</span>
+                <span className="text-base font-extrabold tracking-tight">Soo<span className="text-soo-400">Good</span></span>
               </Link>
-              <p className="text-[9px] font-semibold tracking-wider text-white/60 uppercase">
+              <p className="text-[10px] font-bold tracking-wider text-white/70 uppercase mt-0.5">
                 Content-to-Action · Try at Home
               </p>
             </div>
@@ -119,19 +119,19 @@ export default function Feed() {
                 updateSavedCount();
                 setDrawerOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-black/60 border border-white/20 px-3 py-1.5 text-xs font-bold text-white backdrop-blur hover:bg-black/80 transition"
+              className="inline-flex items-center gap-1.5 rounded-full glass-pill px-3.5 py-1.5 text-xs font-bold text-white transition active:scale-95 hover:bg-black/80"
               aria-label="Open my saved collections"
             >
               <Bookmark className="h-3.5 w-3.5 fill-soo-400 text-soo-400" />
               <span>Saved</span>
-              <span className="rounded-full bg-soo-500 px-1.5 py-0.2 text-[10px] font-extrabold text-white">
+              <span className="rounded-full bg-soo-500 px-1.5 py-0.2 text-[10px] font-black text-white">
                 {savedCount}
               </span>
             </button>
           </div>
 
           {/* K-SCENE CORNER SELECTOR TABS */}
-          <div className="mt-2 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <div className="mt-2.5 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {CORNERS.map((c) => {
               const isSelected = selectedCorner === c.id;
               return (
@@ -142,10 +142,10 @@ export default function Feed() {
                     setActive(0);
                     if (scroller.current) scroller.current.scrollTop = 0;
                   }}
-                  className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${
+                  className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-150 active:scale-95 ${
                     isSelected
-                      ? 'bg-white text-stone-950 shadow-md'
-                      : 'bg-black/50 text-white/70 hover:text-white border border-white/10'
+                      ? 'bg-white text-stone-950 shadow-md font-extrabold'
+                      : 'glass-pill text-white/80 hover:text-white'
                   }`}
                 >
                   <span>{c.icon}</span>
@@ -156,7 +156,7 @@ export default function Feed() {
           </div>
 
           {/* SITUATIONAL CURATIONS CHIPS */}
-          <div className="mt-1.5 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <div className="mt-2 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
             {SITUATIONAL_TAGS.map((t) => {
               const isSelected = selectedTag === t.id;
               return (
@@ -167,10 +167,10 @@ export default function Feed() {
                     setActive(0);
                     if (scroller.current) scroller.current.scrollTop = 0;
                   }}
-                  className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold transition ${
+                  className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-150 active:scale-95 ${
                     isSelected
-                      ? 'bg-soo-500 text-white border border-soo-400'
-                      : 'bg-stone-900/80 text-white/60 hover:text-white border border-white/10'
+                      ? 'glass-pill-active'
+                      : 'glass-pill text-white/70 hover:text-white'
                   }`}
                 >
                   <span>{t.emoji}</span>
@@ -258,21 +258,27 @@ export default function Feed() {
                 </div>
 
                 {/* Bottom Content Overlay */}
-                <div className="absolute inset-x-0 bottom-0 z-10 space-y-2 p-4 pb-6 pr-20 bg-gradient-to-t from-black via-black/70 to-transparent pt-12">
-                  <div className="flex items-center gap-1.5">
-                    <span className="rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
+                <div className="absolute inset-x-0 bottom-0 z-10 space-y-2.5 p-4 pb-6 pr-20 scrim-bottom pt-16">
+                  <div className="flex items-center gap-2">
+                    <span className="glass-pill rounded-lg px-2.5 py-0.5 text-[10px] font-bold text-white">
                       {p.category}
                     </span>
-                    <span className="text-xs font-medium text-white/70">{p.vendorName}</span>
+                    <span className="text-xs font-semibold text-white/80">{p.vendorName}</span>
+                    {p.badges?.spiceLevel !== undefined && p.badges.spiceLevel > 0 && (
+                      <span className="inline-flex items-center gap-0.5 rounded-lg bg-soo-600/90 px-2 py-0.5 text-[10px] font-bold text-white">
+                        <Flame className="h-3 w-3 fill-white" />
+                        Heat {p.badges.spiceLevel}/5
+                      </span>
+                    )}
                   </div>
 
-                  <h2 className="text-xl font-black leading-tight text-white drop-shadow-sm">{p.nameEn}</h2>
-                  <p className="line-clamp-2 text-xs text-white/90 leading-relaxed">{p.caption}</p>
+                  <h2 className="text-xl sm:text-2xl font-black leading-tight text-white drop-shadow">{p.nameEn}</h2>
+                  <p className="line-clamp-2 text-xs text-white/90 leading-relaxed font-medium">{p.caption}</p>
 
                   {/* Substitute / Beginner Highlight Callout */}
                   {p.substitutes && p.substitutes.length > 0 && (
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-300">
-                      <Lightbulb className="h-3 w-3 shrink-0" />
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-amber-300 drop-shadow-sm">
+                      <Lightbulb className="h-3.5 w-3.5 shrink-0 text-amber-400" />
                       <span className="truncate">US Dupe: {p.substitutes[0].substitute}</span>
                     </div>
                   )}
@@ -281,13 +287,13 @@ export default function Feed() {
                   <div className="flex items-center gap-2 pt-1">
                     <button
                       onClick={() => setSheet(p)}
-                      className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-soo-500 py-2.5 text-xs font-black text-white shadow-lg shadow-soo-500/20 hover:bg-soo-600 transition"
+                      className="flex-1 btn btn-primary py-2.5 text-xs font-black shadow-lg shadow-soo-500/25"
                     >
                       <ChefHat className="h-4 w-4" /> Try It at Home
                     </button>
                     <button
                       onClick={() => setSaveModalProduct(p)}
-                      className="flex items-center justify-center gap-1 rounded-xl bg-white/15 px-3.5 py-2.5 text-xs font-bold text-white backdrop-blur hover:bg-white/25 transition"
+                      className="glass-pill btn py-2.5 px-4 text-xs font-bold hover:bg-white/20"
                     >
                       <Bookmark className="h-3.5 w-3.5" /> Save
                     </button>

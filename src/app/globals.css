@@ -2,14 +2,103 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { height: 100%; }
-body { background: #0c0a09; color: #fff; -webkit-tap-highlight-color: transparent; }
+/* Hallmark & Taste Anti-Slop Design Foundation */
+:root {
+  --paper-cream: #FFF9F2;
+  --ink-primary: #171412;
+  --ink-muted: #6B635B;
+  --border-warm: #EADFD4;
+  --vermilion: #E03E26;
+  --vermilion-glow: rgba(224, 62, 38, 0.15);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: #0C0A09;
+  color: #FFFFFF;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Custom Scrollbars */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-.feed-scroll { scroll-snap-type: y mandatory; overscroll-behavior: contain; }
-.feed-item { scroll-snap-align: start; scroll-snap-stop: always; }
-.light-page { background: #fff8ef; color: #1f1a17; }
-.input { @apply w-full min-w-0 max-w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 placeholder-stone-400 outline-none focus:border-soo-500 focus:ring-2 focus:ring-soo-200; }
-.btn { @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50; }
-.btn-primary { @apply bg-soo-500 text-white hover:bg-soo-600; }
-.btn-ghost { @apply border border-stone-300 bg-white text-stone-700 hover:bg-stone-50; }
+
+/* Mobile Feed Snapping */
+.feed-scroll {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+}
+.feed-item {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Hallmark Editorial Surface */
+.light-page {
+  background: var(--paper-cream);
+  color: var(--ink-primary);
+}
+
+.paper-surface {
+  background: var(--paper-cream);
+  border: 1px solid var(--border-warm);
+}
+
+/* Impeccable Smooth Optical Scrims */
+.scrim-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 10, 9, 0.85) 0%,
+    rgba(12, 10, 9, 0.5) 45%,
+    rgba(12, 10, 9, 0.15) 80%,
+    transparent 100%
+  );
+}
+
+.scrim-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(12, 10, 9, 0.95) 0%,
+    rgba(12, 10, 9, 0.75) 30%,
+    rgba(12, 10, 9, 0.3) 70%,
+    transparent 100%
+  );
+}
+
+/* Taste-Skill Frosted Glass Chips */
+.glass-pill {
+  background: rgba(20, 17, 15, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.glass-pill-active {
+  background: #E03E26;
+  border-color: #FF6B57;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px var(--vermilion-glow);
+}
+
+/* Form Inputs & Buttons */
+.input {
+  @apply w-full min-w-0 max-w-full rounded-2xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 placeholder-stone-400 outline-none transition-all duration-150 focus:border-soo-500 focus:ring-2 focus:ring-soo-200;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-bold tracking-tight transition-all duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-primary {
+  @apply bg-soo-500 text-white shadow-sm hover:bg-soo-600 active:bg-soo-700;
+}
+
+.btn-ghost {
+  @apply border border-stone-200 bg-white/90 text-stone-800 backdrop-blur hover:bg-white hover:border-stone-300;
+}
