@@ -123,7 +123,7 @@ export default function DetailSheet({
           </div>
           <p className="scene-guide-safety">
             {isPlace
-              ? "Sample itinerary, not a live travel service. Check opening hours, transport, local rules and any costs before visiting. No reservation or payment is made here."
+              ? "Unverified sample itinerary, not a live travel service. Transport, stores, prices and opening hours below have not been checked against current conditions. Verify before visiting. No reservation or payment is made here."
               : p.corner === "beauty"
                 ? "Sample routine, not medical advice or a verified product claim. Check the actual product label, follow its directions and patch test. Stop use if irritation occurs."
                 : "Sample creator content. No creator endorsement or partnership is implied."}
