@@ -383,6 +383,7 @@ export function buildSeed(): Product[] {
     if (d.id === 'p-gochujang') draft.badges.spiceLevel = 3;
     const ts = now();
     return {
+      ...draft,
       id: d.id,
       vendorId: d.vendorId,
       vendorName: d.vendorName,
@@ -406,10 +407,8 @@ export function buildSeed(): Product[] {
       substitutes: d.substitutes,
       spicyGuide: d.spicyGuide,
       tryGuide: d.tryGuide,
-      ...draft,
       recipe: d.recipe ?? draft.recipe,
       warnings: [],
     };
   });
 }
-
