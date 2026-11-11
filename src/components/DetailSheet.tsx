@@ -73,6 +73,24 @@ export default function DetailSheet({ p, onClose, onOpenSaveModal }: DetailSheet
     },
   ];
 
+  if (p.corner && p.corner !== 'food') {
+    const isPlace = p.corner === 'places';
+    return (
+      <div className="absolute inset-0 z-40 flex items-end" role="dialog" aria-modal="true" aria-label={`${p.nameEn} scene guide`}>
+        <button className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} aria-label="Close scene guide" />
+        <section className="scene-nonfood relative z-10 w-full rounded-t-3xl bg-white p-6 text-stone-900 shadow-2xl">
+          <div className="flex items-start justify-between gap-4"><div><p className="scene-eyebrow">{isPlace ? 'K-SPOTS / TRAVEL GUIDE' : p.corner === 'beauty' ? 'K-GLOW / ROUTINE GUIDE' : 'K-CREATORS / SCENE GUIDE'}</p><h2 className="text-xl font-extrabold">{p.nameEn}</h2><p className="mt-2 text-xs text-stone-500">{p.nameKo} · {p.vendorName}</p></div><button onClick={onClose} aria-label="Close" className="scene-icon"><X size={22} /></button></div>
+          <p className="scene-guide-safety">{isPlace ? 'Sample itinerary, not a live travel service. Check opening hours, transport, local rules and any costs before visiting. No reservation or payment is made here.' : p.corner === 'beauty' ? 'Sample routine, not medical advice or a verified product claim. Check the actual product label, follow its directions and patch test. Stop use if irritation occurs.' : 'Sample creator content. No creator endorsement or partnership is implied.'}</p>
+          <div className="mt-5 flex items-center gap-2 text-xs text-stone-500"><Clock size={16} /> {p.recipe.time} · Sample duration</div>
+          <h3 className="mb-3 mt-5 font-bold">{p.recipe.title}</h3>
+          <div className="space-y-2">{p.recipe.steps.map((step, idx) => <button key={idx} onClick={() => toggleStep(idx)} aria-pressed={!!completedSteps[idx]} className="flex w-full items-start gap-3 rounded-xl border border-stone-200 p-3 text-left text-sm"><span className="mt-0.5 shrink-0">{completedSteps[idx] ? <CheckCircle2 size={19} className="text-emerald-600" /> : <Circle size={19} className="text-stone-400" />}</span><span className={completedSteps[idx] ? 'text-stone-400 line-through' : ''}><b>{idx+1}. </b>{step}</span></button>)}</div>
+          <p role="status" className="my-4 text-xs text-stone-500">{Object.values(completedSteps).filter(Boolean).length} / {p.recipe.steps.length} steps checked</p>
+          <button className="scene-primary w-full" onClick={() => onOpenSaveModal(p)}><Bookmark size={16} /> Save this scene</button>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="absolute inset-0 z-40 flex items-end" role="dialog" aria-modal="true" aria-label={`${p.nameEn} details`}>
       <button className="absolute inset-0 animate-fadeIn bg-black/60 backdrop-blur-sm" onClick={onClose} aria-label="Close details" />
