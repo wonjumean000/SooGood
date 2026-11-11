@@ -53,6 +53,9 @@ const tagIcons = {
   "vegan-gf": Leaf,
 };
 
+const plainCaption = (text: string) =>
+  text.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").trim();
+
 type PublicProduct = Omit<
   Product,
   "koreanIngredientsRaw" | "reviewNote" | "warnings"
@@ -483,7 +486,7 @@ export default function Feed() {
                       </button>
                       <span className="scene-vendor">{p.vendorName}</span>
                     </div>
-                    <p className="scene-caption">{p.caption}</p>
+                    <p className="scene-caption">{plainCaption(p.caption)}</p>
                     <div className="scene-meta">
                       <span>
                         <Clock size={14} />
