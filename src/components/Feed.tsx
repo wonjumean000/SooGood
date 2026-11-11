@@ -1,20 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import {
-  Bookmark,
-  ChefHat,
-  ExternalLink,
-  Flame,
-  Heart,
-  Lightbulb,
-  Loader2,
-  Sparkles,
-  Volume2,
-  VolumeX,
-  Layers,
-} from 'lucide-react';
+import { ArrowRight, Bookmark, Check, ChefHat, Compass, ExternalLink, Heart, Home, Loader2, Search, Sparkles, Store, Volume2, VolumeX, X, Play, RotateCcw } from 'lucide-react';
 import { Corner, CORNERS, Product, SituationalTag, SITUATIONAL_TAGS } from '@/lib/types';
 import { useApp } from './AppProvider';
 import ProductMedia from './ProductMedia';
@@ -27,328 +15,121 @@ type PublicProduct = Omit<Product, 'koreanIngredientsRaw' | 'reviewNote' | 'warn
 export default function Feed() {
   const { role } = useApp();
   const [items, setItems] = useState<PublicProduct[] | null>(null);
+  const [error, setError] = useState(false);
+  const [query, setQuery] = useState('');
+  const [corner, setCorner] = useState<Corner>('food');
+  const [tag, setTag] = useState<SituationalTag>('all');
+  const [view, setView] = useState<'discover' | 'shorts'>('discover');
   const [active, setActive] = useState(0);
   const [muted, setMuted] = useState(true);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const [sheet, setSheet] = useState<PublicProduct | null>(null);
-  const [saveModalProduct, setSaveModalProduct] = useState<PublicProduct | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [saveProduct, setSaveProduct] = useState<PublicProduct | null>(null);
+  const [drawer, setDrawer] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
-
-  // K-Scene Master Brand & Corner Filter
-  const [selectedCorner, setSelectedCorner] = useState<Corner>('food');
-  // Situational Curation Filter
-  const [selectedTag, setSelectedTag] = useState<SituationalTag>('all');
-
+  const [helper, setHelper] = useState(false);
+  const [guideStep, setGuideStep] = useState(0);
+  const searchRef = useRef<HTMLInputElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const helperRef = useRef<HTMLDivElement>(null);
+  
 
-  const updateSavedCount = useCallback(() => {
-    const cols = getSavedCollections();
-    const uniqueIds = new Set<string>();
-    cols.forEach((c) => c.itemIds.forEach((id) => uniqueIds.add(id)));
-    setSavedCount(uniqueIds.size);
+  const updateSaved = useCallback(() => {
+    setSavedCount(new Set(getSavedCollections().flatMap(c => c.itemIds)).size);
   }, []);
-
-  const load = useCallback(() => {
-    fetch('/api/products', { cache: 'no-store' })
-      .then((r) => r.json())
-      .then((d) => {
-        setItems(d.products);
-        updateSavedCount();
-      });
-  }, [updateSavedCount]);
-
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch('/api/products', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Feed unavailable');
+      const data = await res.json();
+      if (!Array.isArray(data.products)) throw new Error('Invalid feed');
+      setItems(data.products); setError(false); updateSaved();
+    } catch { setError(true); }
+  }, [updateSaved]);
+  useEffect(() => { load(); const t = setInterval(load, 8000); return () => clearInterval(t); }, [load, role]);
+  const filtered = useMemo(() => {
+    const words = query.normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    return (items || []).filter(p => {
+      const text = [p.nameEn, p.nameKo, p.caption, p.vendorName, p.category, p.recipe?.title, ...p.hashtags, ...p.ingredients.flatMap(i => [i.en, i.ko])].join(' ').normalize('NFKC').toLocaleLowerCase();
+      return (p.corner || 'food') === corner && (tag === 'all' || (p.situationalTags || []).includes(tag)) && words.every(w => text.includes(w));
+    });
+  }, [items, query, corner, tag]);
+  useEffect(() => { setActive(0); scroller.current?.scrollTo({ top: 0 }); }, [query, corner, tag, view]);
   useEffect(() => {
-    load();
-    const t = setInterval(load, 8000);
-    return () => clearInterval(t);
-  }, [load]);
-
-  useEffect(() => {
-    load();
-  }, [role, load]);
-
-  // Filter items based on selected corner & situational tag
-  const filteredItems = (items || []).filter((p) => {
-    // Corner match (if corner not specified on legacy items, default to food)
-    const itemCorner = p.corner || 'food';
-    const cornerMatch = selectedCorner === 'food' ? (itemCorner === 'food' || !p.corner) : itemCorner === selectedCorner;
-
-    // Situational tag match
-    if (selectedTag === 'all') return cornerMatch;
-    const itemTags = p.situationalTags || [];
-    return cornerMatch && itemTags.includes(selectedTag);
-  });
-
-  const onScroll = () => {
-    const el = scroller.current;
-    if (el) setActive(Math.round(el.scrollTop / el.clientHeight));
-  };
-
-  const currentProduct = filteredItems[active] || filteredItems[0];
-
-  if (!items) {
-    return (
-      <div className="flex h-[100dvh] items-center justify-center bg-stone-950">
-        <Loader2 className="h-8 w-8 animate-spin text-soo-400" />
-      </div>
-    );
-  }
+    if (!helper) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    helperRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHelper(false);
+      if (e.key === 'Tab') {
+        const els = helperRef.current?.querySelectorAll<HTMLElement>('button, a[href], input');
+        if (!els?.length) return;
+        if (e.shiftKey && document.activeElement === els[0]) { e.preventDefault(); els[els.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === els[els.length - 1]) { e.preventDefault(); els[0].focus(); }
+      }
+    };
+    window.addEventListener('keydown', key);
+    return () => { document.body.style.overflow = oldOverflow; window.removeEventListener('keydown', key); previous?.focus(); };
+  }, [helper]);
+  const reset = () => { setQuery(''); setCorner('food'); setTag('all'); };
+  const openSaved = () => { updateSaved(); setDrawer(true); };
+  const current = filtered[Math.min(active, filtered.length - 1)];
+  const isFood = !current?.corner || current.corner === 'food';
+  const openGuide = () => { setGuideStep(0); setHelper(true); };
+  const focusSearch = () => { searchRef.current?.focus(); searchRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const guideTitles = ['Find your first scene', 'Choose your comfort zone', 'Make it yours'];
 
   return (
-    <main className="mx-auto flex h-[100dvh] w-full items-center justify-center bg-black sm:bg-stone-950">
-      <div className="relative h-full w-full overflow-hidden bg-black sm:aspect-[9/16] sm:h-[min(100dvh,920px)] sm:w-auto sm:rounded-[2.5rem] sm:ring-8 sm:ring-stone-800 shadow-2xl">
-        
-        {/* TOP BRAND BAR: K-SCENE MASTER BRAND & SAVED DRAWER BUTTON */}
-        <header className="absolute inset-x-0 top-0 z-30 pt-3 px-4 pb-2 bg-gradient-to-b from-black/80 via-black/40 to-transparent backdrop-blur-[2px]">
-          <div className="flex items-center justify-between">
-            <div>
-              <Link href="/" className="flex items-center gap-1 text-sm font-black tracking-tight text-white drop-shadow">
-                <span className="bg-soo-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-md mr-1">
-                  K-SCENE
-                </span>
-                Soo<span className="text-soo-400">Good</span>
-              </Link>
-              <p className="text-[9px] font-semibold tracking-wider text-white/60 uppercase">
-                Content-to-Action · Try at Home
-              </p>
+    <main className="scene-app">
+      <a href="#scene-content" className="scene-skip">Skip to feed</a>
+      <header className="scene-topbar">
+        <Link href="/" className="scene-brand"><span className="scene-logo">K.</span><span>K-SCENE<small>Your everyday, a little more Korea.</small></span></Link>
+        <span className="scene-demo">DISCOVERY SANDBOX</span>
+        <button className="scene-icon" onClick={openSaved} aria-label={`Open saved collections, ${savedCount} items`}><Bookmark size={20} /><span className="scene-count">{savedCount}</span></button>
+      </header>
+      <div className="scene-layout">
+        <aside className="scene-sidebar" aria-label="Main navigation">
+          <p className="scene-eyebrow">YOUR NEXT SCENE</p>
+          <button className={view === 'discover' ? 'scene-nav selected' : 'scene-nav'} onClick={() => setView('discover')}><Home size={21} /> Discover</button>
+          <button className={view === 'shorts' ? 'scene-nav selected' : 'scene-nav'} onClick={() => setView('shorts')}><Play size={21} /> Shorts</button>
+          <button className="scene-nav" onClick={focusSearch}><Search size={21} /> Search</button>
+          <button className="scene-nav" onClick={openSaved}><Bookmark size={21} /> Collections <span>{savedCount}</span></button>
+          <button className="scene-nav" onClick={openGuide}><Sparkles size={21} /> Guided helper</button>
+          <div className="scene-side-bottom"><Link href="/seller"><Store size={17} /> Seller studio</Link><Link href="/admin">Review dashboard <ArrowRight size={15} /></Link><p>Sample roles &amp; content.<br />No checkout. No creator endorsement.</p></div>
+        </aside>
+        <div id="scene-content" className="scene-main" tabIndex={-1}>
+          <section className="scene-welcome">
+            <div><p className="scene-eyebrow">WATCH IT. SAVE IT. TRY IT.</p><h1>Find your next<br /><em>&quot;I could make that.&quot;</em></h1><p>Korean inspiration, one small discovery at a time.</p><button onClick={openGuide} className="scene-text-link">Not sure where to start? <ArrowRight size={16} /></button></div>
+            <div className="scene-hero-art" aria-hidden="true"><span>🥢</span><b>A LITTLE<br />TASTE OF<br /><i>KOREA.</i></b><small>01 / SOOGOOD</small></div>
+          </section>
+          <div className="scene-search"><Search size={20} /><input ref={searchRef} aria-label="Search scenes, ingredients or sellers" placeholder="Search kimchi, 김치, sesame…" value={query} onChange={e => setQuery(e.target.value)} type="search" />{query && <button className="scene-icon" onClick={() => { setQuery(''); searchRef.current?.focus(); }} aria-label="Clear search"><X size={17} /></button>}</div>
+          <nav className="scene-corners no-scrollbar" aria-label="K-Scene corners">{CORNERS.map(c => <button key={c.id} aria-pressed={corner === c.id} className={corner === c.id ? 'selected' : ''} onClick={() => { setCorner(c.id); setTag('all'); }}><span>{c.icon}</span>{c.label.replace(/ \(.+\)/, '')}</button>)}</nav>
+          <div className="scene-curations no-scrollbar" aria-label="Curations">{SITUATIONAL_TAGS.map(t => <button key={t.id} aria-pressed={tag === t.id} className={tag === t.id ? 'selected' : ''} onClick={() => setTag(t.id)}>{t.emoji} {t.id === 'all' ? 'For you' : t.label}</button>)}</div>
+          <div className="scene-feed-heading"><div><h2>{query ? 'Search results' : CORNERS.find(c => c.id === corner)?.label}</h2><p role="status" aria-live="polite">{items ? `${filtered.length} scenes${query ? ` matching “${query}”` : ' to explore'}` : 'Loading scenes…'}</p></div><div className="scene-view"><button aria-pressed={view === 'discover'} onClick={() => setView('discover')}>Discover</button><button aria-pressed={view === 'shorts'} onClick={() => setView('shorts')}>Shorts</button></div></div>
+          {error && <div role="alert" className="scene-error">Could not refresh the feed. {items ? 'Showing the last loaded scenes.' : 'Please try again.'}<button onClick={load}>Retry</button></div>}
+          {!items && !error ? <div className="scene-empty"><Loader2 className="animate-spin" /><p>Loading your next scene…</p></div> : filtered.length === 0 ? <div className="scene-empty"><Compass size={38} /><h3>{query ? 'No matching scenes yet' : 'A new corner is taking shape'}</h3><p>Try another ingredient or explore SooGood. Filters work together.</p><button className="scene-primary" onClick={reset}>Reset search &amp; filters</button></div> : (
+            <div ref={scroller} className={view === 'shorts' ? 'scene-feed scene-shorts feed-scroll no-scrollbar' : 'scene-feed'} data-testid="feed" onScroll={() => { if (view === 'shorts' && scroller.current) setActive(Math.round(scroller.current.scrollTop / scroller.current.clientHeight)); }}>
+              {filtered.map((p, idx) => <article key={p.id} className="scene-card feed-item" data-testid="feed-card" aria-label={p.nameEn}>
+                <div className="scene-card-media"><ProductMedia p={p} muted={muted} active={idx === active} />{p.videoUrl && idx !== active && <button className="scene-play scene-glass" onClick={() => setActive(idx)} aria-label={`Play ${p.nameEn}`}><Play size={28} /></button>}<div className="scene-media-top"><span>{p.videoUrl ? 'SHORT / RECIPE' : 'SAMPLE / POSTER'}</span><button className="scene-glass" onClick={() => setMuted(m => !m)} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? <VolumeX size={17} /> : <Volume2 size={17} />}</button></div><div className="scene-media-caption"><span>{p.category}</span><h3>{p.nameEn}</h3><p>{p.nameKo}</p></div><button className="scene-save-float scene-glass" onClick={() => setSaveProduct(p)} aria-label={`Save ${p.nameEn}`}><Bookmark size={21} /></button></div>
+                <div className="scene-card-body"><div className="scene-card-actions"><button onClick={() => setLiked(l => ({ ...l, [p.id]: !l[p.id] }))} aria-label={`Like ${p.nameEn}`} aria-pressed={!!liked[p.id]}><Heart size={21} fill={liked[p.id] ? 'currentColor' : 'none'} /><span>{(p.likes + (liked[p.id] ? 1 : 0)).toLocaleString()}</span></button><span className="scene-vendor">{p.vendorName}</span></div><p className="scene-caption">{p.caption}</p><div className="scene-meta"><span><ChefHat size={14} />{p.recipe?.time || 'Recipe'}</span>{(p.corner || 'food') === 'food' && <span>Heat {p.spicyGuide?.level ?? p.badges.spiceLevel}/5</span>}<span>{p.tryGuide?.difficulty || 'Explore'}</span></div><button className="scene-primary" onClick={() => setSheet(p)}>{(p.corner || 'food') === 'food' ? 'Try it at home' : 'Open scene guide'} <ArrowRight size={17} /></button>{p.purchaseUrl && <a className="scene-source" href={p.purchaseUrl} target="_blank" rel="noopener noreferrer">Original seller store (optional) <ExternalLink size={12} /></a>}</div>
+              </article>)}
             </div>
-
-            <button
-              onClick={() => {
-                updateSavedCount();
-                setDrawerOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-black/60 border border-white/20 px-3 py-1.5 text-xs font-bold text-white backdrop-blur hover:bg-black/80 transition"
-              aria-label="Open my saved collections"
-            >
-              <Bookmark className="h-3.5 w-3.5 fill-soo-400 text-soo-400" />
-              <span>Saved</span>
-              <span className="rounded-full bg-soo-500 px-1.5 py-0.2 text-[10px] font-extrabold text-white">
-                {savedCount}
-              </span>
-            </button>
-          </div>
-
-          {/* K-SCENE CORNER SELECTOR TABS */}
-          <div className="mt-2 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            {CORNERS.map((c) => {
-              const isSelected = selectedCorner === c.id;
-              return (
-                <button
-                  key={c.id}
-                  onClick={() => {
-                    setSelectedCorner(c.id);
-                    setActive(0);
-                    if (scroller.current) scroller.current.scrollTop = 0;
-                  }}
-                  className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold transition ${
-                    isSelected
-                      ? 'bg-white text-stone-950 shadow-md'
-                      : 'bg-black/50 text-white/70 hover:text-white border border-white/10'
-                  }`}
-                >
-                  <span>{c.icon}</span>
-                  <span>{c.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* SITUATIONAL CURATIONS CHIPS */}
-          <div className="mt-1.5 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            {SITUATIONAL_TAGS.map((t) => {
-              const isSelected = selectedTag === t.id;
-              return (
-                <button
-                  key={t.id}
-                  onClick={() => {
-                    setSelectedTag(t.id);
-                    setActive(0);
-                    if (scroller.current) scroller.current.scrollTop = 0;
-                  }}
-                  className={`flex-shrink-0 flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold transition ${
-                    isSelected
-                      ? 'bg-soo-500 text-white border border-soo-400'
-                      : 'bg-stone-900/80 text-white/60 hover:text-white border border-white/10'
-                  }`}
-                >
-                  <span>{t.emoji}</span>
-                  <span>{t.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </header>
-
-        {/* FEED SCROLLER */}
-        <div ref={scroller} onScroll={onScroll} className="feed-scroll no-scrollbar h-full overflow-y-auto" data-testid="feed">
-          {filteredItems.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white/70 space-y-3">
-              <span className="text-4xl">🔍</span>
-              <p className="text-sm font-bold text-white">No items found for this curation</p>
-              <p className="text-xs text-white/50 max-w-xs">
-                Switch back to &quot;All Curations&quot; or explore another K-Scene corner above!
-              </p>
-              <button
-                onClick={() => {
-                  setSelectedTag('all');
-                  setSelectedCorner('food');
-                }}
-                className="mt-2 rounded-xl bg-soo-500 px-4 py-2 text-xs font-bold text-white hover:bg-soo-600"
-              >
-                Reset Filter
-              </button>
-            </div>
-          ) : (
-            filteredItems.map((p, idx) => (
-              <section key={p.id} className="feed-item relative h-full w-full" data-testid="feed-card" aria-label={p.nameEn}>
-                <ProductMedia p={p} muted={muted} active={Math.abs(idx - active) === 0} />
-
-                {/* Right Floating Interaction Bar */}
-                <div className="absolute bottom-[108px] right-3 z-20 flex flex-col items-center gap-3.5">
-                  {/* Like */}
-                  <button
-                    onClick={() => setLiked((l) => ({ ...l, [p.id]: !l[p.id] }))}
-                    className="flex flex-col items-center text-[11px] font-bold text-white"
-                    aria-label="Like"
-                    aria-pressed={!!liked[p.id]}
-                  >
-                    <span className="rounded-full bg-black/50 p-2.5 backdrop-blur border border-white/10">
-                      <Heart className={`h-5 w-5 transition ${liked[p.id] ? 'scale-110 fill-soo-500 text-soo-500' : ''}`} />
-                    </span>
-                    <span className="text-[10px] mt-0.5">{(p.likes + (liked[p.id] ? 1 : 0)).toLocaleString()}</span>
-                  </button>
-
-                  {/* Try It Recipe */}
-                  <button
-                    onClick={() => setSheet(p)}
-                    className="flex flex-col items-center text-[11px] font-bold text-white"
-                    aria-label="Try recipe at home"
-                  >
-                    <span className="rounded-full bg-black/50 p-2.5 backdrop-blur border border-white/10 text-soo-400">
-                      <ChefHat className="h-5 w-5" />
-                    </span>
-                    <span className="text-[10px] mt-0.5">Try It</span>
-                  </button>
-
-                  {/* Save to Collection */}
-                  <button
-                    onClick={() => setSaveModalProduct(p)}
-                    className="flex flex-col items-center text-[11px] font-bold text-white"
-                    aria-label="Save for later"
-                  >
-                    <span className="rounded-full bg-soo-500/80 p-2.5 backdrop-blur border border-soo-400 text-white shadow-lg shadow-soo-500/20">
-                      <Bookmark className="h-5 w-5 fill-white" />
-                    </span>
-                    <span className="text-[10px] mt-0.5 font-extrabold text-soo-300">Save</span>
-                  </button>
-
-                  {/* Sound Toggle */}
-                  <button
-                    onClick={() => setMuted((m) => !m)}
-                    className="flex flex-col items-center text-[11px] font-bold text-white"
-                    aria-label={muted ? 'Unmute' : 'Mute'}
-                  >
-                    <span className="rounded-full bg-black/50 p-2.5 backdrop-blur border border-white/10">
-                      {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-                    </span>
-                    <span className="text-[10px] mt-0.5">{muted ? 'Muted' : 'Sound'}</span>
-                  </button>
-                </div>
-
-                {/* Bottom Content Overlay */}
-                <div className="absolute inset-x-0 bottom-0 z-10 space-y-2 p-4 pb-6 pr-20 bg-gradient-to-t from-black via-black/70 to-transparent pt-12">
-                  <div className="flex items-center gap-1.5">
-                    <span className="rounded-md bg-white/20 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">
-                      {p.category}
-                    </span>
-                    <span className="text-xs font-medium text-white/70">{p.vendorName}</span>
-                  </div>
-
-                  <h2 className="text-xl font-black leading-tight text-white drop-shadow-sm">{p.nameEn}</h2>
-                  <p className="line-clamp-2 text-xs text-white/90 leading-relaxed">{p.caption}</p>
-
-                  {/* Substitute / Beginner Highlight Callout */}
-                  {p.substitutes && p.substitutes.length > 0 && (
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-300">
-                      <Lightbulb className="h-3 w-3 shrink-0" />
-                      <span className="truncate">US Dupe: {p.substitutes[0].substitute}</span>
-                    </div>
-                  )}
-
-                  {/* Dual Action Buttons */}
-                  <div className="flex items-center gap-2 pt-1">
-                    <button
-                      onClick={() => setSheet(p)}
-                      className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-soo-500 py-2.5 text-xs font-black text-white shadow-lg shadow-soo-500/20 hover:bg-soo-600 transition"
-                    >
-                      <ChefHat className="h-4 w-4" /> Try It at Home
-                    </button>
-                    <button
-                      onClick={() => setSaveModalProduct(p)}
-                      className="flex items-center justify-center gap-1 rounded-xl bg-white/15 px-3.5 py-2.5 text-xs font-bold text-white backdrop-blur hover:bg-white/25 transition"
-                    >
-                      <Bookmark className="h-3.5 w-3.5" /> Save
-                    </button>
-                  </div>
-
-                  {p.purchaseUrl && (
-                    <div className="pt-0.5">
-                      <a
-                        href={p.purchaseUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[10px] text-white/60 hover:text-white transition"
-                      >
-                        <ExternalLink className="h-2.5 w-2.5" /> Optional: View original Korean seller store
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </section>
-            ))
           )}
+          <p className="scene-footnote">Demo content. Saves stay in this browser. Ingredient and dietary information needs independent checking.</p>
         </div>
-
-        {/* DETAIL SHEET (RECIPE, INGREDIENTS, SUBSTITUTES) */}
-        {sheet && (
-          <DetailSheet
-            p={sheet}
-            onClose={() => setSheet(null)}
-            onOpenSaveModal={(prod) => {
-              setSheet(null);
-              setSaveModalProduct(prod as PublicProduct);
-            }}
-          />
-        )}
-
-        {/* SAVE TO COLLECTION MODAL */}
-        {saveModalProduct && (
-          <CollectionsModal
-            product={saveModalProduct as Product}
-            onClose={() => {
-              setSaveModalProduct(null);
-              updateSavedCount();
-            }}
-            onOpenDrawer={() => {
-              setDrawerOpen(true);
-            }}
-          />
-        )}
-
-        {/* SAVED COLLECTIONS BROWSER DRAWER */}
-        {drawerOpen && (
-          <CollectionsDrawer
-            products={(items || []) as Product[]}
-            onClose={() => setDrawerOpen(false)}
-            onSelectProduct={(prod) => {
-              setSheet(prod);
-              setDrawerOpen(false);
-            }}
-          />
-        )}
+        <aside className="scene-right">
+          <section className="scene-helper-card"><span className="scene-helper-icon"><Sparkles size={23} /></span><p className="scene-eyebrow">A SMALL HELPING HAND</p><h2>Less scrolling.<br />More &quot;let's try it.&quot;</h2><p>Pick a scene, check your ingredients, then follow the recipe one step at a time.</p><button onClick={openGuide}>Start with me <ArrowRight size={17} /></button><small>Guided helper · No AI model connected</small></section>
+          <section className="scene-path"><p className="scene-eyebrow">FROM FEED TO REAL LIFE</p>{[['01', 'Find a little inspiration', 'Browse scenes or search an ingredient.'], ['02', 'Make it work for you', 'Check tools, heat and substitutions.'], ['03', 'Save your next small win', 'Build a collection to come back to.']].map(([n,t,d]) => <div key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}</section>
+          <p className="scene-right-note">K-SCENE / SOOGOOD<br />An independent discovery prototype.</p>
+        </aside>
       </div>
+      <nav className="scene-mobile-nav" aria-label="Mobile navigation"><button aria-pressed={view === 'discover'} onClick={() => setView('discover')}><Home size={20} />Discover</button><button onClick={focusSearch}><Search size={20} />Search</button><button aria-pressed={view === 'shorts'} onClick={() => setView('shorts')}><Play size={20} />Shorts</button><button onClick={openSaved}><Bookmark size={20} />Saved</button><button onClick={openGuide}><Sparkles size={20} />Guide</button></nav>
+      {sheet && <div className="scene-detail"><DetailSheet key={sheet.id} p={sheet} onClose={() => setSheet(null)} onOpenSaveModal={p => { setSheet(null); setSaveProduct(p); }} /></div>}
+      {saveProduct && <CollectionsModal product={saveProduct as Product} onClose={() => { setSaveProduct(null); updateSaved(); }} onOpenDrawer={() => { setSaveProduct(null); openSaved(); }} />}
+      {drawer && <CollectionsDrawer products={(items || []) as Product[]} onClose={() => { setDrawer(false); updateSaved(); }} onSelectProduct={p => { setSheet(p); setDrawer(false); }} />}
+      {helper && <div className="scene-guide-backdrop" onClick={e => { if (e.target === e.currentTarget) setHelper(false); }}><div ref={helperRef} className="scene-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title"><div className="scene-guide-top"><span><Sparkles size={18} /> Guided helper</span><button className="scene-icon" aria-label="Close guide" onClick={() => setHelper(false)}><X size={22} /></button></div><p className="scene-guide-disclaimer">A step-by-step navigator, not a conversational AI. Uses this app’s published content only.</p><div className="scene-progress" aria-label={`Step ${guideStep + 1} of 3`}>{[0,1,2].map(s => <span key={s} className={s <= guideStep ? 'done' : ''} />)}</div><p className="scene-eyebrow">STEP 0{guideStep + 1} / 03</p><h2 id="guide-title">{guideTitles[guideStep]}</h2>{guideStep === 0 ? <><p>What are you in the mood for? Choose a corner. Empty corners will say so, rather than inventing recommendations.</p><div className="scene-guide-choices">{CORNERS.map(c => <button aria-pressed={corner === c.id} key={c.id} onClick={() => { setCorner(c.id); setTag('all'); setQuery(''); }}><span>{c.icon} {c.label}</span>{corner === c.id && <Check size={17} />}</button>)}</div></> : guideStep === 1 ? <><p>Narrow the feed with an existing curation. These are sample editorial tags, not allergy-safe guarantees.</p><div className="scene-guide-choices">{SITUATIONAL_TAGS.map(t => <button aria-pressed={tag === t.id} key={t.id} onClick={() => setTag(t.id)}><span>{t.emoji} {t.label}</span>{tag === t.id && <Check size={17} />}</button>)}</div></> : <><p>{filtered.length} matching scenes. {current ? (isFood ? 'Open a recipe to see its tools, ingredients and checkable cooking steps.' : 'Open this scene for its sample itinerary or routine and checkable steps.') : 'No scene matches yet. Go back to broaden your choices.'}</p>{current && <div className="scene-guide-result"><span><Compass size={30} /></span><div><b>{current.nameEn}</b><small>{current.recipe?.time}{isFood ? ` · Heat ${current.badges.spiceLevel}/5` : ' · Sample guide'}</small></div></div>}<p className="scene-guide-safety">{isFood ? 'Check ingredients and allergens before cooking. Substitutes can change allergens.' : corner === 'places' ? 'Check current hours, transport and costs before visiting. No reservations are made.' : 'Check product labels and patch test before trying a skincare routine. This is not medical advice.'} Saves are local to this browser.</p></>}<div className="scene-guide-footer"><button onClick={() => guideStep ? setGuideStep(s => s - 1) : reset()}>{guideStep ? 'Back' : <><RotateCcw size={14} /> Reset filters</>}</button>{guideStep < 2 ? <button className="scene-primary" onClick={() => setGuideStep(s => s + 1)}>Continue <ArrowRight size={16} /></button> : <button className="scene-primary" onClick={() => { setHelper(false); if (current) setSheet(current); }}> {current ? (isFood ? 'Open recipe' : 'Open scene guide') : 'Explore feed'} <ArrowRight size={16} /></button>}</div></div></div>}
     </main>
   );
 }
