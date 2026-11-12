@@ -87,10 +87,14 @@
 
 ### Run locally
 ```bash
+# Node.js >= 20 required
 npm install
+cp .env.example .env.local   # optional: DEMO_MODE / DEMO_SECRET / PORT
 npm run dev            # http://localhost:3000  (binds 0.0.0.0:${PORT:-3000})
+npm run lint && npm run typecheck
 npm run build && npm start
 ```
+`.env.example` lists every supported variable; no secret is required to run the demo.
 
 ### Deploy on Render (Docker, Blueprint)
 This project is built for **Render** (not Cloudflare). `Dockerfile` is a Next.js `standalone` multi-stage build that binds `0.0.0.0:${PORT:-3000}`; `render.yaml` is the Render Blueprint.
