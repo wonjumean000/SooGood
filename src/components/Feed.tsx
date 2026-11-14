@@ -38,6 +38,9 @@ import ProductMedia from "./ProductMedia";
 import DetailSheet from "./DetailSheet";
 import CollectionsModal, { getSavedCollections } from "./CollectionsModal";
 import CollectionsDrawer from "./CollectionsDrawer";
+import KSceneNav from "./KSceneNav";
+import NewsletterModal from "./NewsletterModal";
+import { Mail } from "lucide-react";
 
 const cornerIcons = {
   food: Utensils,
@@ -75,6 +78,7 @@ export default function Feed() {
   const [sheet, setSheet] = useState<PublicProduct | null>(null);
   const [saveProduct, setSaveProduct] = useState<PublicProduct | null>(null);
   const [drawer, setDrawer] = useState(false);
+  const [newsletterOpen, setNewsletterOpen] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
   const [helper, setHelper] = useState(false);
   const [guideStep, setGuideStep] = useState(0);
@@ -199,7 +203,9 @@ export default function Feed() {
   ];
 
   return (
-    <main className="scene-app">
+    <>
+      <KSceneNav active="soogood" />
+      <main className="scene-app">
       <a href="#scene-content" className="scene-skip">
         Skip to feed
       </a>
@@ -244,6 +250,21 @@ export default function Feed() {
           <button className="scene-nav" onClick={openGuide}>
             <Sparkles size={21} /> Guided helper
           </button>
+          <button className="scene-nav" onClick={() => setNewsletterOpen(true)}>
+            <Mail size={21} /> Weekly Newsletter
+          </button>
+          <div className="pt-2 border-t border-stone-800 my-2 space-y-1">
+            <p className="scene-eyebrow">STANDALONE PRODUCTS</p>
+            <Link href="/spots" className="scene-nav">
+              <MapPin size={18} /> K-Spots Travel
+            </Link>
+            <Link href="/glow" className="scene-nav">
+              <Sparkles size={18} /> K-Glow Skincare
+            </Link>
+            <Link href="/combos" className="scene-nav">
+              <Clock size={18} /> K-Combos Taste
+            </Link>
+          </div>
           <div className="scene-side-bottom">
             <Link href="/seller">
               <Store size={17} /> Seller studio
@@ -651,6 +672,11 @@ export default function Feed() {
           }}
         />
       )}
+      <NewsletterModal
+        isOpen={newsletterOpen}
+        onClose={() => setNewsletterOpen(false)}
+        defaultCorner={corner}
+      />
       {helper && (
         <div
           className="scene-guide-backdrop"
@@ -824,5 +850,6 @@ export default function Feed() {
         </div>
       )}
     </main>
+    </>
   );
 }
