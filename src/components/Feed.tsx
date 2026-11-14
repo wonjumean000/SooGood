@@ -38,6 +38,8 @@ import ProductMedia from "./ProductMedia";
 import DetailSheet from "./DetailSheet";
 import CollectionsModal, { getSavedCollections } from "./CollectionsModal";
 import CollectionsDrawer from "./CollectionsDrawer";
+import NewsletterModal from "./NewsletterModal";
+import { Mail } from "lucide-react";
 
 const cornerIcons = {
   food: Utensils,
@@ -75,6 +77,7 @@ export default function Feed() {
   const [sheet, setSheet] = useState<PublicProduct | null>(null);
   const [saveProduct, setSaveProduct] = useState<PublicProduct | null>(null);
   const [drawer, setDrawer] = useState(false);
+  const [newsletterOpen, setNewsletterOpen] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
   const [helper, setHelper] = useState(false);
   const [guideStep, setGuideStep] = useState(0);
@@ -243,6 +246,9 @@ export default function Feed() {
           </button>
           <button className="scene-nav" onClick={openGuide}>
             <Sparkles size={21} /> Guided helper
+          </button>
+          <button className="scene-nav" onClick={() => setNewsletterOpen(true)}>
+            <Mail size={21} /> Weekly Newsletter
           </button>
           <div className="scene-side-bottom">
             <Link href="/seller">
@@ -651,6 +657,11 @@ export default function Feed() {
           }}
         />
       )}
+      <NewsletterModal
+        isOpen={newsletterOpen}
+        onClose={() => setNewsletterOpen(false)}
+        defaultCorner={corner}
+      />
       {helper && (
         <div
           className="scene-guide-backdrop"
