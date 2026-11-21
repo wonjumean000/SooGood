@@ -3,7 +3,32 @@
 import { ChefHat, Flame, Leaf, MapPin, Sparkles, Utensils } from "lucide-react";
 import { youtubeEmbed } from "@/lib/validate";
 
-/** Renders mp4 / YouTube shorts when a link exists; otherwise an animated poster card (no external assets needed). */
+/**
+ * Solid poster tones per corner, from the existing ink palette.
+ * The old multi-colour gradients (red->orange, indigo->purple->pink, ...)
+ * were the site's biggest AI-slop tell; posters are flat ink now.
+ */
+export const MEDIA_TONES: Record<string, string> = {
+  food: "bg-ink-700",
+  beauty: "bg-ink-800",
+  places: "bg-ink-900",
+  creators: "bg-ink-800",
+};
+
+export function mediaTone(corner?: string): string {
+  return MEDIA_TONES[corner ?? ""] ?? "bg-ink-800";
+}
+
+/** Single static poster icon, by corner/category. No floating icons. */
+export function posterIconFor(corner?: string, category?: string) {
+  if (corner === "places") return MapPin;
+  if (corner === "beauty") return Sparkles;
+  if (category === "Sauces & Pastes") return Flame;
+  if (category === "Oils") return Leaf;
+  return ChefHat;
+}
+
+/** Renders mp4 / YouTube shorts when a link exists; otherwise a flat poster card (no external assets needed). */
 export default function ProductMedia({
   p,
   muted,
@@ -11,6 +36,7 @@ export default function ProductMedia({
 }: {
   p: {
     videoUrl: string;
+    /** Kept for data compat; rendering no longer uses gradients. */
     gradient: string;
     emoji: string;
     nameEn: string;
@@ -22,20 +48,9 @@ export default function ProductMedia({
 }) {
   const yt = p.videoUrl ? youtubeEmbed(p.videoUrl) : null;
   const isFile = p.videoUrl && /\.(mp4|webm|mov)(\?|$)/i.test(p.videoUrl);
-  const PosterIcon =
-    p.corner === "places"
-      ? MapPin
-      : p.corner === "beauty"
-        ? Sparkles
-        : p.category === "Sauces & Pastes"
-          ? Flame
-          : p.category === "Oils"
-            ? Leaf
-            : ChefHat;
+  const PosterIcon = posterIconFor(p.corner, p.category);
   return (
-    <div
-      className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${p.gradient}`}
-    >
+    <div className={`absolute inset-0 overflow-hidden ${mediaTone(p.corner)}`}>
       {isFile && active ? (
         <video
           src={p.videoUrl}
@@ -53,38 +68,13 @@ export default function ProductMedia({
           allow="autoplay; encrypted-media"
         />
       ) : (
-        <>
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 20% 20%, #fff 0, transparent 40%), radial-gradient(circle at 80% 70%, #000 0, transparent 45%)",
-            }}
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span
-              className="animate-floaty select-none text-white/80 drop-shadow-2xl"
-              aria-hidden
-            >
-              <PosterIcon size={112} strokeWidth={1} />
-            </span>
-          </div>
-          {[Leaf, Sparkles, Utensils].map((Icon, i) => (
-            <span
-              key={i}
-              className="absolute animate-floaty text-white/25"
-              style={{
-                left: `${12 + i * 30}%`,
-                top: `${14 + (i % 2) * 48}%`,
-                animationDelay: `${i * 0.9}s`,
-              }}
-              aria-hidden
-            >
-              <Icon size={28} strokeWidth={1.2} />
-            </span>
-          ))}
-        </>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="select-none text-white/80" aria-hidden>
+            <PosterIcon size={112} strokeWidth={1} />
+          </span>
+        </div>
       )}
+      {/* Bottom legibility scrim (Impeccable system) — kept on purpose. */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40" />
     </div>
   );

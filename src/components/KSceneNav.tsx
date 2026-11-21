@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Utensils, MapPin, Sparkles, Clock, Compass, ShieldCheck } from "lucide-react";
+import { Utensils, MapPin, Sparkles, Clock } from "lucide-react";
 
 interface KSceneNavProps {
   active: "soogood" | "spots" | "glow" | "combos";
@@ -9,10 +9,10 @@ interface KSceneNavProps {
 
 export default function KSceneNav({ active }: KSceneNavProps) {
   const navItems = [
-    { id: "soogood", label: "🥢 SooGood", sub: "Creator Market", href: "/" },
-    { id: "spots", label: "📍 K-Spots", sub: "Travel Compass", href: "/spots" },
-    { id: "glow", label: "💄 K-Glow", sub: "Beauty Lab", href: "/glow" },
-    { id: "combos", label: "🏪 K-Combos", sub: "Taste Lab", href: "/combos" },
+    { id: "soogood", label: "SooGood", icon: Utensils, sub: "Creator Market", href: "/" },
+    { id: "spots", label: "K-Spots", icon: MapPin, sub: "Travel Compass", href: "/spots" },
+    { id: "glow", label: "K-Glow", icon: Sparkles, sub: "Beauty Lab", href: "/glow" },
+    { id: "combos", label: "K-Combos", icon: Clock, sub: "Taste Lab", href: "/combos" },
   ];
 
   return (
@@ -20,7 +20,7 @@ export default function KSceneNav({ active }: KSceneNavProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-soo-600 to-amber-500 font-black text-white text-base shadow-sm group-hover:scale-105 transition">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-soo-500 font-black text-white text-base shadow-sm group-hover:scale-105 transition">
             K
           </div>
           <div>
@@ -31,7 +31,7 @@ export default function KSceneNav({ active }: KSceneNavProps) {
               </span>
             </div>
             <p className="text-[10px] text-stone-400 font-medium hidden sm:block">
-              Culture · Travel · Beauty · Food Ecosystem
+              Culture · Travel · Beauty · Food
             </p>
           </div>
         </Link>
@@ -50,6 +50,7 @@ export default function KSceneNav({ active }: KSceneNavProps) {
                     : "text-stone-300 hover:bg-stone-900 hover:text-white"
                 }`}
               >
+                <item.icon size={13} />
                 <span>{item.label}</span>
                 <span
                   className={`hidden md:inline text-[10px] font-normal ${

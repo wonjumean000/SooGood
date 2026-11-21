@@ -418,8 +418,8 @@ export default function DetailSheet({
                 )}
 
                 <div className="rounded-xl bg-white/90 p-3 border border-red-100 text-xs text-stone-800 leading-relaxed">
-                  <span className="font-bold text-red-700">
-                    💡 First-timer tip:{" "}
+                  <span className="font-bold text-red-700 inline-flex items-center gap-1">
+                    <Lightbulb className="h-3.5 w-3.5" /> First-timer tip:{" "}
                   </span>
                   {spicy.firstTimerTip}
                 </div>

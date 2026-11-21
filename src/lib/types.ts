@@ -54,20 +54,21 @@ export interface Recipe {
 }
 
 export type Corner = 'food' | 'beauty' | 'places' | 'creators';
-export const CORNERS: { id: Corner; label: string; icon: string; desc: string }[] = [
-  { id: 'food', label: 'SooGood (Food)', icon: '🥢', desc: 'Taste, cook, and explore authentic Korean pantry & street food' },
-  { id: 'beauty', label: 'K-Glow (Beauty)', icon: '💄', desc: 'Glass skin routines, clean ingredients & local dupes' },
-  { id: 'places', label: 'K-Spots (Travel)', icon: '📍', desc: 'Iconic convenience stores, filming locations & hidden spots' },
-  { id: 'creators', label: 'K-Creators', icon: '🎬', desc: 'Trending creator recipes & authentic viral challenges' },
+/** Labels/descriptions only — icons are lucide (see Feed cornerIcons). */
+export const CORNERS: { id: Corner; label: string; desc: string }[] = [
+  { id: 'food', label: 'SooGood (Food)', desc: 'Taste and cook Korean pantry & street food' },
+  { id: 'beauty', label: 'K-Glow (Beauty)', desc: 'Skincare routines, ingredients & local dupes' },
+  { id: 'places', label: 'K-Spots (Travel)', desc: 'Convenience stores, filming locations & neighborhood spots' },
+  { id: 'creators', label: 'K-Creators', desc: 'Creator recipes & challenges' },
 ];
 
 export type SituationalTag = 'all' | 'non-spicy' | 'convenience-store' | 'pre-trip' | 'vegan-gf';
-export const SITUATIONAL_TAGS: { id: SituationalTag; label: string; emoji: string; subtitle: string }[] = [
-  { id: 'all', label: 'All Curations', emoji: '🌟', subtitle: 'Browse everything' },
-  { id: 'non-spicy', label: 'Zero Heat Beginner', emoji: '👶', subtitle: 'Non-spicy comfort food' },
-  { id: 'convenience-store', label: '5-Min Convenience Store', emoji: '🏪', subtitle: 'Late-night cravings' },
-  { id: 'pre-trip', label: 'Before You Fly to Seoul', emoji: '✈️', subtitle: 'Essential trip bucket list' },
-  { id: 'vegan-gf', label: 'Vegan & Gluten-Free', emoji: '🌿', subtitle: 'Plant-powered traditional' },
+export const SITUATIONAL_TAGS: { id: SituationalTag; label: string; subtitle: string }[] = [
+  { id: 'all', label: 'All Curations', subtitle: 'Browse everything' },
+  { id: 'non-spicy', label: 'Zero Heat Beginner', subtitle: 'Non-spicy comfort food' },
+  { id: 'convenience-store', label: '5-Min Convenience Store', subtitle: 'Late-night cravings' },
+  { id: 'pre-trip', label: 'Before You Fly to Seoul', subtitle: 'What to try first' },
+  { id: 'vegan-gf', label: 'Vegan & Gluten-Free', subtitle: 'Plant-powered traditional' },
 ];
 
 export interface SubstituteGuide {

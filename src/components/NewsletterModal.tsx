@@ -62,7 +62,7 @@ export default function NewsletterModal({
               <CheckCircle2 size={32} />
             </div>
             <h3 className="text-2xl font-black tracking-tight text-stone-900">
-              You&apos;re in the Club!
+              You&apos;re subscribed
             </h3>
             <p className="text-sm text-stone-600 leading-relaxed max-w-xs mx-auto">
               {message} Check your inbox every Thursday for 3-minute kitchen breakdowns &amp; local substitute guides.
@@ -84,7 +84,7 @@ export default function NewsletterModal({
               Never get stuck on an ingredient again.
             </h2>
             <p className="mt-2 text-xs text-stone-600 leading-relaxed">
-              Get our curated 3-minute Korean recipe cards, Western supermarket substitute cheatsheets, and honest heat ratings. Zero spam, 1 email per week.
+              Get our 3-minute Korean recipe cards, Western supermarket substitute cheatsheets, and honest heat ratings. Zero spam, 1 email per week.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-3">
@@ -109,14 +109,14 @@ export default function NewsletterModal({
                 disabled={status === "loading"}
                 className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#E03E26] py-3 text-sm font-bold text-white shadow-lg shadow-[#E03E26]/25 transition active:scale-[0.98] hover:bg-[#d0351e] disabled:opacity-50"
               >
-                {status === "loading" ? "Joining…" : "Get Free Cheatsheets"}
+                {status === "loading" ? "Joining…" : "Get the cheatsheets"}
                 <ArrowRight size={16} />
               </button>
             </form>
 
             <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-stone-500">
               <ShieldCheck size={14} className="text-emerald-600" />
-              <span>Free forever · Unsubscribe anytime with 1 click</span>
+              <span>No cost · Unsubscribe anytime with 1 click</span>
             </div>
           </div>
         )}

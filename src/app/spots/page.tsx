@@ -9,14 +9,12 @@ import {
   Copy,
   Check,
   Bookmark,
-  Sparkles,
   Camera,
   Navigation,
   Compass,
-  ArrowRight,
-  ExternalLink,
-  ChevronDown,
-  ChevronUp,
+  Utensils,
+  Mic,
+  X,
 } from "lucide-react";
 import KSceneNav from "@/components/KSceneNav";
 
@@ -42,7 +40,7 @@ const SPOTS: Spot[] = [
     category: "kdrama",
     titleEn: "Yongsan Family Park & Botanical Walk",
     titleKo: "용산가족공원",
-    highlight: "Featured in 'Queen of Tears' (눈물의 여왕) & iconic Seoul drama confession scenes.",
+    highlight: "Featured in 'Queen of Tears' (눈물의 여왕), a popular Seoul drama confession spot.",
     area: "Yongsan, Seoul",
     subway: "Line 4 / Gyeongui-Jungang Line Ichon Station Exit 2 (8 min walk)",
     addressKo: "서울특별시 용산구 서빙고로 185 (용산가족공원)",
@@ -102,12 +100,12 @@ const SPOTS: Spot[] = [
     category: "kpop",
     titleEn: "Seongsu-dong K-Pop Agency & Pop-up Alleys",
     titleKo: "성수동 연예기획사 & 팝업스토어 거리",
-    highlight: "Seoul's Brooklyn: SM Entertainment headquarters, luxury pop-ups and idol birthday cafes.",
+    highlight: "SM Entertainment headquarters, luxury pop-ups and idol birthday cafes.",
     area: "Seongsu-dong, Seongdong-gu",
     subway: "Line 2 Seongsu Station Exit 3 / Seoul Forest Station Exit 4",
     addressKo: "서울특별시 성동구 연무장길 35 (성수동 카페거리)",
     addressEn: "35 Yeonmujang-gil, Seongdong-gu, Seoul",
-    photoTip: "Dior Seongsu exterior garden looks stunning at dusk when exterior fairy lights turn on.",
+    photoTip: "Dior Seongsu exterior garden at dusk, when the fairy lights turn on.",
     phraseKo: "영어 메뉴판이나 QR 주문 있나요?",
     phraseRomaja: "Yeongeo menyupanina QR jumun innayo?",
     phraseEn: "Do you have an English menu or QR code ordering?",
@@ -117,7 +115,7 @@ const SPOTS: Spot[] = [
     category: "food",
     titleEn: "Euljiro 'Hipjiro' Printing Alley Bars & Nogari",
     titleKo: "을지로 힙지로 인쇄골목 & 노가리 골목",
-    highlight: "Retro industrial neon alley with hidden rooftop bars and classic draft beer stalls.",
+    highlight: "Retro industrial neon alley with rooftop bars and classic draft beer stalls.",
     area: "Euljiro 3-ga, Seoul",
     subway: "Line 2 / Line 3 Euljiro 3-ga Station Exit 3 or 4",
     addressKo: "서울특별시 중구 을지로13길 19 (을지로 노가리 골목)",
@@ -147,7 +145,7 @@ const SPOTS: Spot[] = [
     category: "kdrama",
     titleEn: "Itaewon Noksapyeong Overpass & DanBam Alley",
     titleKo: "녹사평역 육교 & 이태원 클라쓰 거리",
-    highlight: "Park Saeroyi's iconic opening walking scene overlooking N Seoul Tower and traffic lights.",
+    highlight: "Park Saeroyi's opening walking scene overlooking N Seoul Tower and traffic lights.",
     area: "Itaewon / Noksapyeong",
     subway: "Line 6 Noksapyeong Station Exit 3 (3 min walk to pedestrian bridge)",
     addressKo: "서울특별시 용산구 이태원로 134 (녹사평역 육교)",
@@ -222,7 +220,7 @@ export default function SpotsPage() {
       <KSceneNav active="spots" />
 
       {/* Hero Header */}
-      <section className="border-b border-stone-800 bg-gradient-to-b from-stone-900 via-stone-950 to-stone-950 px-4 py-12 sm:py-16">
+      <section className="border-b border-stone-800 bg-stone-950 px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-5xl text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-soo-500/10 px-3 py-1 text-xs font-bold text-soo-400 border border-soo-500/20">
             <Compass size={14} />
@@ -232,8 +230,8 @@ export default function SpotsPage() {
             Real-World K-Culture Travel Navigator
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-stone-400 leading-relaxed">
-            Curated K-Drama filming locations, K-Pop rookie alleys, historic hanok spots, and local food alleys.
-            Equipped with exact subway exits and 1-click Korean Taxi Cards.
+            K-Drama filming locations, K-pop spots, historic hanok alleys, and local food alleys.
+            Every listing has exact subway exits and a 1-click Korean Taxi Card.
           </p>
 
           {/* Search Bar */}
@@ -253,21 +251,22 @@ export default function SpotsPage() {
           {/* Category Tabs */}
           <div className="flex items-center justify-center gap-1.5 pt-2 flex-wrap">
             {[
-              { id: "all", label: "✨ All Spots" },
-              { id: "kdrama", label: "🎬 K-Drama" },
-              { id: "kpop", label: "🎤 K-Pop & Idols" },
-              { id: "hanok", label: "🏮 Hanok Alleys" },
-              { id: "food", label: "🍜 Food Alleys" },
+              { id: "all", label: "All Spots", icon: Compass },
+              { id: "kdrama", label: "K-Drama", icon: Camera },
+              { id: "kpop", label: "K-Pop", icon: Mic },
+              { id: "hanok", label: "Hanok Alleys", icon: MapPin },
+              { id: "food", label: "Food Alleys", icon: Utensils },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setCategory(tab.id as any)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   category === tab.id
                     ? "bg-soo-500 text-white shadow-sm"
                     : "bg-stone-900 text-stone-400 hover:text-stone-200 hover:bg-stone-800"
                 }`}
               >
+                <tab.icon size={13} />
                 {tab.label}
               </button>
             ))}
@@ -275,7 +274,7 @@ export default function SpotsPage() {
 
           {savedCount > 0 && (
             <p className="text-xs text-amber-400 font-medium">
-              ★ {savedCount} spots bookmarked in your travel list
+              {savedCount} spots saved in your travel list
             </p>
           )}
         </div>
@@ -377,7 +376,7 @@ export default function SpotsPage() {
                     onClick={() => setTaxiModalSpot(s)}
                     className="flex-1 rounded-xl bg-soo-600 hover:bg-soo-500 text-white py-2 text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm"
                   >
-                    <span>🚕 Taxi Card</span>
+                    <span>Taxi Card</span>
                   </button>
                   <button
                     onClick={() => handleCopy(s.addressKo, s.id)}
@@ -400,13 +399,13 @@ export default function SpotsPage() {
           <div className="w-full max-w-md rounded-3xl border border-stone-700 bg-stone-900 p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-stone-800 pb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                🚕 KOREAN TAXI CARD
+                KOREAN TAXI CARD
               </span>
               <button
                 onClick={() => setTaxiModalSpot(null)}
                 className="rounded-full p-1 text-stone-400 hover:bg-stone-800 hover:text-white"
               >
-                ✕
+                <X size={16} />
               </button>
             </div>
 

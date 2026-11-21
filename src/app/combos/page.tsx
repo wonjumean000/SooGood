@@ -1,17 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import {
   Flame,
   Clock,
   Search,
   Volume2,
-  Check,
   Sparkles,
   Utensils,
   Store,
-  DollarSign,
   Heart,
   ChevronDown,
   ChevronUp,
@@ -39,9 +36,9 @@ const COMBOS: ComboRecipe[] = [
   {
     id: "mark-meal",
     category: "spicy",
-    titleEn: "The Legendary 'Mark Meal' (GOT7 Viral Hack)",
+    titleEn: "The 'Mark Meal' (GOT7 fan recipe)",
     titleKo: "마크정식 (자이언트 떡볶이 + 스파게티 컵라면)",
-    creatorTag: "Viral K-Pop Fandom Invention",
+    creatorTag: "K-pop fan recipe",
     heatLevel: 3,
     store: "All Stores",
     prepTime: "5 mins",
@@ -58,16 +55,16 @@ const COMBOS: ComboRecipe[] = [
       "Cook instant tteokbokki and ramen cup with boiling water separately as directed.",
       "Drain water from spaghetti ramen, then pour both noodles and sauce directly into the tteokbokki container.",
       "Slice the vienna sausage on top and shred the string cheese across the surface.",
-      "Microwave until cheese melts into a bubbling golden stretch layer. Mix well before eating!",
+      "Microwave until the cheese melts into a stretchy layer. Mix well before eating!",
     ],
-    survivalTip: "Pair with Banana Milk or Peach Coolpis to extinguish the lingering chili pepper burn.",
+    survivalTip: "Pair with Banana Milk or Peach Coolpis to cool the heat.",
   },
   {
     id: "buldak-carbonara-deluxe",
     category: "spicy",
-    titleEn: "Buldak Cream Carbonara Deluxe Hack",
+    titleEn: "Buldak Cream Carbonara",
     titleKo: "까르보 불닭볶음면 치즈 꿀조합",
-    creatorTag: "TikTok 100M+ Views Recipe",
+    creatorTag: "TikTok recipe",
     heatLevel: 4,
     store: "All Stores",
     prepTime: "4 mins",
@@ -84,17 +81,17 @@ const COMBOS: ComboRecipe[] = [
       "Cook noodles with hot water, drain almost all water (leave ~3 tablespoons).",
       "Add spicy sauce packet and cheese seasoning powder; stir thoroughly.",
       "Peel soft-boiled egg and place in center. Top generously with shredded mozzarella.",
-      "Microwave until cheese melts. Break egg yolk into spicy sauce for ultimate creamy emulsion!",
+      "Microwave until cheese melts. Break egg yolk into spicy sauce for a creamy finish.",
       "Pro tip: Crush your triangle kimbap into the leftover sauce at the bottom for spicy risotto!",
     ],
-    survivalTip: "The runny egg yolk cuts the scoville burn in half while elevating richness.",
+    survivalTip: "The runny egg yolk softens the heat and adds richness.",
   },
   {
     id: "k-idol-sandwich",
     category: "comfort",
-    titleEn: "Inkigayo K-Idol Broadcast Sandwich Hack",
+    titleEn: "Inkigayo K-Idol Broadcast Sandwich",
     titleKo: "아이돌 인기가요 샌드위치 꿀조합",
-    creatorTag: "SBS Music Show Waiting Room Legend",
+    creatorTag: "Music-show waiting-room favorite",
     heatLevel: 0,
     store: "GS25",
     prepTime: "2 mins (No Cooking)",
@@ -110,14 +107,14 @@ const COMBOS: ComboRecipe[] = [
       "Take a large bite capturing all three layers at once — sweet, savory, and creamy harmony.",
       "Sip cold Banana Milk through the tiny yellow straw between bites.",
     ],
-    survivalTip: "Zero spice! Ideal for early mornings, train rides, or hangover recovery.",
+    survivalTip: "No spice. Good for early mornings, train rides, or hangover recovery.",
   },
   {
     id: "omori-fried-chicken",
     category: "comfort",
     titleEn: "Omori Aged Kimchi Jjigae Ramen + Fried Chicken",
     titleKo: "오모리 김치찌개 라면 + 편의점 바삭 치킨 꼬치",
-    creatorTag: "GS25 Exclusive Cult Favorite",
+    creatorTag: "GS25 favorite",
     heatLevel: 2,
     store: "GS25",
     prepTime: "4 mins",
@@ -132,9 +129,9 @@ const COMBOS: ComboRecipe[] = [
       "Empty ramen powder and the real aged fermented kimchi pouch into the cup.",
       "Add boiling water to inside fill line and microwave for intense soup extraction.",
       "Cut the fried chicken skewer into bite-sized chunks and immerse directly into the bubbling spicy-sour broth.",
-      "The crispy batter absorbs rich kimchi broth like Korean-style chicken katsu!",
+      "The crispy batter soaks up the rich kimchi broth.",
     ],
-    survivalTip: "Real fermented kimchi gives deep umami broth that tastes like homemade 1-hour simmered stew.",
+    survivalTip: "Real fermented kimchi gives the broth a deep, homemade taste.",
   },
   {
     id: "shin-ramyun-fried-rice",
@@ -157,16 +154,16 @@ const COMBOS: ComboRecipe[] = [
       "Crush dry noodles finely inside the cup before opening. Add soup powder.",
       "Add just enough warm water to submerge the crushed noodles (below normal line).",
       "Microwave instant rice for 1 min. Mix rice into the ramyun cup with egg and sesame oil.",
-      "Flip the cup upside down onto a paper plate for restaurant-style dome fried rice presentation!",
+      "Flip the cup upside down onto a paper plate for a dome-shaped serving.",
     ],
-    survivalTip: "Incredible savory-spicy flavor packed into every grain of rice.",
+    survivalTip: "Savory-spicy flavor in every grain of rice.",
   },
   {
     id: "ice-pouch-cocktail",
     category: "sweet",
     titleEn: "Convenience Store Pouch Drink Ice Cup Mix",
     titleKo: "얼음컵 파우치 음료 + 탄산수 에이드",
-    creatorTag: "Seoul Summer TikTok Icon",
+    creatorTag: "Seoul summer TikTok recipe",
     heatLevel: 0,
     store: "All Stores",
     prepTime: "1 min (Zero Cooking)",
@@ -181,10 +178,10 @@ const COMBOS: ComboRecipe[] = [
     steps: [
       "Open the clear ice cup and tear open the colorful foil pouch drink.",
       "Pour 70% of the fruit pouch drink over the ice.",
-      "Top off with sparkling Chilsung Cider or Milkis for fizzy gradient layers.",
-      "Snap your vibrant neon aesthetic drink video against the Seoul city street!",
+      "Top off with sparkling Chilsung Cider or Milkis.",
+      "Enjoy cold, straight from the cup.",
     ],
-    survivalTip: "Super refreshing on warm days or right after eating fiery Buldak ramen.",
+    survivalTip: "Refreshing on warm days, or after spicy ramen.",
   },
 ];
 
@@ -242,18 +239,18 @@ export default function CombosPage() {
       <KSceneNav active="combos" />
 
       {/* Hero Header */}
-      <section className="border-b border-stone-800 bg-gradient-to-b from-stone-900 via-stone-950 to-stone-950 px-4 py-12 sm:py-16">
+      <section className="border-b border-stone-800 bg-stone-950 px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-5xl text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-400 border border-amber-500/20">
             <Store size={14} />
             <span>K-COMBOS TASTE LAB · CU · GS25 · 7-ELEVEN</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Viral Convenience Store Recipe Hacks
+            Convenience Store Recipes
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-stone-400 leading-relaxed">
-            The legendary combination recipes from TikTok and K-Pop stars. Complete with shelf shopping lists in Korean,
-            store microwave timers, and Scoville heat management tips.
+            Combination recipes shared by TikTok creators and K-pop fans. Each has a shelf shopping list in Korean,
+            store microwave times, and heat tips.
           </p>
 
           {/* Search Bar */}
@@ -273,20 +270,21 @@ export default function CombosPage() {
           {/* Category Tabs */}
           <div className="flex items-center justify-center gap-1.5 pt-2 flex-wrap">
             {[
-              { id: "all", label: "✨ All Viral Hacks" },
-              { id: "spicy", label: "🔥 Fiery Noodle & Cheese Hacks" },
-              { id: "comfort", label: "🍲 Late-Night Comfort & Soup" },
-              { id: "sweet", label: "🍧 Ice Pouch Drinks & Desserts" },
+              { id: "all", label: "All Recipes", icon: Utensils },
+              { id: "spicy", label: "Spicy Noodles & Cheese", icon: Flame },
+              { id: "comfort", label: "Comfort & Soup", icon: Heart },
+              { id: "sweet", label: "Ice Drinks & Desserts", icon: Sparkles },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setCategory(tab.id as any)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   category === tab.id
                     ? "bg-amber-500 text-stone-950 font-black shadow-sm"
                     : "bg-stone-900 text-stone-400 hover:text-stone-200 hover:bg-stone-800"
                 }`}
               >
+                <tab.icon size={13} />
                 {tab.label}
               </button>
             ))}
@@ -418,8 +416,8 @@ export default function CombosPage() {
                           <span>Microwave Power Timer</span>
                         </span>
                         <div className="flex items-center gap-3 text-[11px] text-stone-300">
-                          <span>🏪 Store (1000W): <strong className="text-white">{c.microwave.store1000w}</strong></span>
-                          <span>🏠 Home (700W): <strong className="text-white">{c.microwave.home700w}</strong></span>
+                          <span>Store (1000W): <strong className="text-white">{c.microwave.store1000w}</strong></span>
+                          <span>Home (700W): <strong className="text-white">{c.microwave.home700w}</strong></span>
                         </div>
                       </div>
 

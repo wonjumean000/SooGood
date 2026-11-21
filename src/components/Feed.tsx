@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Bookmark,
   Check,
-  ChefHat,
   Compass,
   ExternalLink,
   Heart,

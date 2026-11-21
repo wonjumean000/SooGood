@@ -121,10 +121,6 @@ input {
 button {
   touch-action: manipulation;
 }
-.light-page {
-  background: var(--paper-cream);
-  color: var(--ink-primary);
-}
 .light-page header {
   padding-top: 16px;
 }

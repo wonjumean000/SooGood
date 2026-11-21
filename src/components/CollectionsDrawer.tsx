@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { X, Bookmark, ExternalLink, ChefHat, Sparkles, Trash2, ArrowLeft } from 'lucide-react';
+import { X, Bookmark, ChefHat, Trash2, Lightbulb } from 'lucide-react';
 import { Product, SavedCollection } from '@/lib/types';
-import { getSavedCollections, saveCollectionsToStorage } from './CollectionsModal';
+import { getSavedCollections, saveCollectionsToStorage, CollectionIcon } from './CollectionsModal';
+import { mediaTone, posterIconFor } from './ProductMedia';
 
 interface CollectionsDrawerProps {
   products: Product[];
@@ -67,7 +68,7 @@ export default function CollectionsDrawer({ products, onClose, onSelectProduct }
                     : 'bg-stone-800 text-stone-300 hover:bg-stone-700'
                 }`}
               >
-                <span>{col.emoji}</span>
+                <CollectionIcon emoji={col.emoji} className="h-4 w-4" />
                 <span>{col.name}</span>
                 <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-black/20 text-white' : 'bg-stone-900 text-stone-400'}`}>
                   {col.itemIds.length}
@@ -89,7 +90,7 @@ export default function CollectionsDrawer({ products, onClose, onSelectProduct }
         <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
           {savedItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-center text-stone-500 p-6">
-              <span className="text-4xl mb-3">🔖</span>
+              <Bookmark className="h-9 w-9 mb-3 text-stone-600" />
               <p className="text-sm font-bold text-stone-300">No items saved in this collection yet</p>
               <p className="text-xs text-stone-500 mt-1">
                 While watching shorts, tap the &quot;Save for Later&quot; button to bookmark recipes, ingredients &amp; places!
@@ -105,8 +106,11 @@ export default function CollectionsDrawer({ products, onClose, onSelectProduct }
                 }}
                 className="group relative flex gap-3.5 p-3.5 rounded-2xl bg-stone-900 border border-stone-800 hover:border-soo-500/60 transition cursor-pointer"
               >
-                <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-2xl flex-shrink-0 shadow-md`}>
-                  {item.emoji}
+                <div className={`w-16 h-16 rounded-xl ${mediaTone(item.corner)} flex items-center justify-center flex-shrink-0 shadow-md`}>
+                  {(() => {
+                    const ThumbIcon = posterIconFor(item.corner, item.category);
+                    return <ThumbIcon className="h-7 w-7 text-white/80" strokeWidth={1.2} />;
+                  })()}
                 </div>
                 <div className="flex-1 min-w-0 pr-6">
                   <div className="flex items-center gap-1.5">
@@ -126,8 +130,8 @@ export default function CollectionsDrawer({ products, onClose, onSelectProduct }
                     <ChefHat className="h-3 w-3 text-soo-400" /> {item.recipe?.title || item.caption}
                   </p>
                   {item.substitutes && item.substitutes.length > 0 && (
-                    <p className="text-[10px] text-amber-300/80 mt-1 line-clamp-1">
-                      💡 US substitute: {item.substitutes[0].substitute}
+                    <p className="text-[10px] text-amber-300/80 mt-1 line-clamp-1 flex items-center gap-1">
+                      <Lightbulb className="h-3 w-3 shrink-0" /> US substitute: {item.substitutes[0].substitute}
                     </p>
                   )}
                 </div>

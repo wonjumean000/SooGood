@@ -1,19 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   Sparkles,
   Search,
   Volume2,
   Bookmark,
-  Check,
   ShieldCheck,
-  Heart,
   Droplets,
   Sun,
-  Flame,
-  ExternalLink,
 } from "lucide-react";
 import KSceneNav from "@/components/KSceneNav";
 
@@ -39,7 +34,7 @@ const PRODUCTS: BeautyProduct[] = [
     brand: "Anua",
     nameEn: "Heartleaf 77% Soothing Toner",
     nameKo: "아누아 어성초 77 수딩 토너",
-    oliveRank: "#1 Olive Young Toner Awards",
+    oliveRank: "Olive Young Toner Award",
     step: "Step 1: Prep & Calming",
     heroIngredient: "77% Houttuynia Cordata (Heartleaf) Extract",
     skinType: "Acne-prone, Sensitive, Irritated",
@@ -53,7 +48,7 @@ const PRODUCTS: BeautyProduct[] = [
     brand: "Beauty of Joseon",
     nameEn: "Relief Sun: Rice + Probiotics (SPF50+ PA++++)",
     nameKo: "조선미녀 맑은쌀선크림",
-    oliveRank: "Global Viral #1 K-Sunscreen",
+    oliveRank: "Olive Young #1 Sunscreen",
     step: "Step 4: Sunscreen Protection",
     heroIngredient: "30% Rice Extract + Grain Fermented Probiotics",
     skinType: "All Skin Types (Zero White Cast)",
@@ -81,11 +76,11 @@ const PRODUCTS: BeautyProduct[] = [
     brand: "COSRX",
     nameEn: "Advanced Snail 96 Mucin Power Essence",
     nameKo: "코스알엑스 어드밴스드 스네일 96 뮤신 파워 에센스",
-    oliveRank: "Cult Classic Global Holy Grail",
+    oliveRank: "Olive Young Bestseller",
     step: "Step 2: Repair & Glow",
     heroIngredient: "96.3% Snail Secretion Filtrate + Sodium Hyaluronate",
     skinType: "Dull, Damaged Skin Barrier, Dry",
-    whyItWorks: "Restores elasticity, fades acne hyperpigmentation, and creates an instant bouncy honey-skin glow.",
+    whyItWorks: "Restores elasticity and fades acne marks.",
     priceKrw: "₩23,000",
     priceUsd: "~$17.20",
   },
@@ -95,7 +90,7 @@ const PRODUCTS: BeautyProduct[] = [
     brand: "SKIN1004",
     nameEn: "Madagascar Centella Asiatica Ampoule",
     nameKo: "스킨1004 마다가스카르 센텔라 앰플",
-    oliveRank: "#1 Pure Cica Soothing Ampoule",
+    oliveRank: "Pure Cica Soothing Ampoule",
     step: "Step 2: Calming Active",
     heroIngredient: "100% Raw Centella Asiatica Extract",
     skinType: "Sensitive, Redness, Reactive",
@@ -109,7 +104,7 @@ const PRODUCTS: BeautyProduct[] = [
     brand: "AESTURA",
     nameEn: "Atobarrier 365 Ceramide Cream",
     nameKo: "에스트라 아토베리어365 크림",
-    oliveRank: "Dermatologist #1 Ceramide Barrier Cream",
+    oliveRank: "Ceramide Barrier Cream",
     step: "Step 3: Moisture Seal",
     heroIngredient: "DermaON Triple Barrier (Ceramide, Cholesterol, Fatty Acids)",
     skinType: "Extremely Dry, Flaky, Winter Skin",
@@ -123,11 +118,11 @@ const PRODUCTS: BeautyProduct[] = [
     brand: "Mediheal",
     nameEn: "Teatree Essential Sheet Mask (10-Pack)",
     nameKo: "메디힐 티트리 에센셜 마스크팩",
-    oliveRank: "All-Time #1 Sheet Mask in Korea",
+    oliveRank: "Bestselling Sheet Mask",
     step: "Special Care: SOS Calming",
     heroIngredient: "Tea Tree Active 3X + 4-Terpineol",
     skinType: "Breakouts, Inflamed Pores, Post-Flight",
-    whyItWorks: "Biodegradable cellulose sheet adheres tightly, cooling temperature by 4°C and calming angry cystic bumps overnight.",
+    whyItWorks: "Biodegradable cellulose sheet adheres tightly, cools skin, and calms breakouts overnight.",
     priceKrw: "₩20,000",
     priceUsd: "~$15.00",
   },
@@ -137,7 +132,7 @@ const PRODUCTS: BeautyProduct[] = [
     brand: "Round Lab",
     nameEn: "1025 Dokdo Deep Sea Water Toner",
     nameKo: "라운드랩 1025 독도 토너",
-    oliveRank: "Clean Beauty #1 Gentle Exfoliating Toner",
+    oliveRank: "Gentle Exfoliating Toner",
     step: "Step 1: Daily Micro-Texture Smoothing",
     heroIngredient: "Ulleungdo Deep Sea Mineral Water + Hatching EX-07",
     skinType: "Rough Texture, Clogged Pores, Sensitive",
@@ -221,17 +216,17 @@ export default function GlowPage() {
       <KSceneNav active="glow" />
 
       {/* Hero Header */}
-      <section className="border-b border-stone-800 bg-gradient-to-b from-stone-900 via-stone-950 to-stone-950 px-4 py-12 sm:py-16">
+      <section className="border-b border-stone-800 bg-stone-950 px-4 py-12 sm:py-16">
         <div className="mx-auto max-w-5xl text-center space-y-4">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1 text-xs font-bold text-rose-400 border border-rose-500/20">
             <Sparkles size={14} />
-            <span>K-GLOW LAB · OLIVE YOUNG DECRYPTER</span>
+            <span>K-GLOW LAB · OLIVE YOUNG GUIDE</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Olive Young Cult Skincare Decrypter
+            Olive Young Skincare Guide
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-stone-400 leading-relaxed">
-            The definitive English guide to Korea&apos;s award-winning skincare holy grails, active ingredient science,
+            An English guide to Korea&apos;s popular skincare, active ingredients,
             and store counter phrases with native audio.
           </p>
 
@@ -252,20 +247,21 @@ export default function GlowPage() {
           {/* Category Tabs */}
           <div className="flex items-center justify-center gap-1.5 pt-2 flex-wrap">
             {[
-              { id: "all", label: "✨ All Cult Favorites" },
-              { id: "soothing", label: "🌿 Calming & Redness (Cica / Heartleaf)" },
-              { id: "barrier", label: "💧 Deep Moisture & Barrier (Ceramides)" },
-              { id: "glass-skin", label: "✨ Glass Skin Glow & SPF (Rice / Niacinamide)" },
+              { id: "all", label: "All Products", icon: Sparkles },
+              { id: "soothing", label: "Calming & Redness (Cica / Heartleaf)", icon: Droplets },
+              { id: "barrier", label: "Deep Moisture & Barrier (Ceramides)", icon: ShieldCheck },
+              { id: "glass-skin", label: "Glow & SPF (Rice / Niacinamide)", icon: Sun },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setCategory(tab.id as any)}
-                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   category === tab.id
                     ? "bg-rose-600 text-white shadow-sm"
                     : "bg-stone-900 text-stone-400 hover:text-stone-200 hover:bg-stone-800"
                 }`}
               >
+                <tab.icon size={13} />
                 {tab.label}
               </button>
             ))}

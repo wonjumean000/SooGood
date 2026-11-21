@@ -1,10 +1,20 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Bookmark, FolderPlus, Check, X, Sparkles, Trash2, ArrowRight } from 'lucide-react';
+import { Bookmark, FolderPlus, Check, X, Sparkles, Trash2, ArrowRight, ChefHat, Plane, Moon } from 'lucide-react';
 import { Product, SavedCollection } from '@/lib/types';
 
 const STORAGE_KEY = 'kscene_saved_collections_v1';
+
+/**
+ * Collection icon, by the stored emoji key. The emoji strings stay in
+ * localStorage as stable keys; they are never rendered as text anymore.
+ */
+export function CollectionIcon({ emoji, className }: { emoji: string; className?: string }) {
+  const Icon =
+    emoji === '🍳' ? ChefHat : emoji === '✈️' ? Plane : emoji === '🌙' ? Moon : Bookmark;
+  return <Icon className={className ?? 'h-5 w-5'} />;
+}
 
 const DEFAULT_COLLECTIONS: SavedCollection[] = [
   {
@@ -19,7 +29,7 @@ const DEFAULT_COLLECTIONS: SavedCollection[] = [
     id: 'col-travel',
     name: 'Before You Fly to Seoul',
     emoji: '✈️',
-    description: 'Iconic bites, convenience store hacks & spots to try before takeoff',
+    description: 'Bites, convenience-store recipes & spots to try before takeoff',
     itemIds: ['p-convenience-ramen', 'p-yeouido-park'],
     createdAt: new Date().toISOString(),
   },
@@ -141,7 +151,7 @@ export default function CollectionsModal({ product, onClose, onOpenDrawer }: Sav
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-xl">{col.emoji}</span>
+                  <CollectionIcon emoji={col.emoji} className="h-5 w-5 text-soo-400 shrink-0" />
                   <div>
                     <div className="text-xs font-bold leading-tight">{col.name}</div>
                     <div className="text-[10px] text-stone-400">{col.itemIds.length} items saved</div>
