@@ -37,10 +37,8 @@ export default function PortalShell({
       </header>
       <div className="mx-auto max-w-5xl px-4">
         <p className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-[11px] font-semibold text-amber-900 ring-1 ring-amber-200">
-          Demo sandbox: roles are self-selected sample sessions over in-memory
-          sample data (resets on restart). No real accounts, orders or payments.
-          Operator approval is not a creator endorsement or regulatory
-          certification.
+          Preview: roles are self-selected sessions over sample data (resets
+          on restart). No real accounts, orders or payments.
         </p>
         {!ready ? (
           <div className="h-40 animate-pulse rounded-2xl bg-stone-200" />

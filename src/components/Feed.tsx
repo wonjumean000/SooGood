@@ -273,9 +273,9 @@ export default function Feed() {
               Review dashboard <ArrowRight size={15} />
             </Link>
             <p>
-              Sample roles &amp; content.
+              Preview roles &amp; content.
               <br />
-              No checkout. No creator endorsement.
+              Checkout not available in this preview.
             </p>
           </div>
         </aside>
@@ -465,15 +465,17 @@ export default function Feed() {
                     )}
                     <div className="scene-media-top">
                       <span>
-                        {p.videoUrl ? "SHORT / RECIPE" : "SAMPLE / POSTER"}
+                        {p.videoUrl ? "SHORT / RECIPE" : "POSTER / RECIPE"}
                       </span>
-                      <button
-                        className="scene-glass"
-                        onClick={() => setMuted((m) => !m)}
-                        aria-label={muted ? "Unmute" : "Mute"}
-                      >
-                        {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-                      </button>
+                      {p.videoUrl && (
+                        <button
+                          className="scene-glass"
+                          onClick={() => setMuted((m) => !m)}
+                          aria-label={muted ? "Unmute" : "Mute"}
+                        >
+                          {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+                        </button>
+                      )}
                     </div>
                     <div className="scene-media-caption">
                       <span>{p.category}</span>
@@ -546,8 +548,8 @@ export default function Feed() {
             </div>
           )}
           <p className="scene-footnote">
-            Demo content. Saves stay in this browser. Ingredient and dietary
-            information needs independent checking.
+            Saves stay in this browser. Ingredient and dietary information
+            needs independent checking.
           </p>
         </div>
         <aside className="scene-right">
@@ -568,7 +570,7 @@ export default function Feed() {
             <button onClick={openGuide}>
               Start with me <ArrowRight size={17} />
             </button>
-            <small>Guided helper · No AI model connected</small>
+            <small>Guided helper</small>
           </section>
           <section className="scene-path">
             <p className="scene-eyebrow">FROM FEED TO REAL LIFE</p>
@@ -601,7 +603,7 @@ export default function Feed() {
           <p className="scene-right-note">
             K-SCENE / SOOGOOD
             <br />
-            An independent discovery prototype.
+            Discover Korea, one scene at a time.
           </p>
         </aside>
       </div>
@@ -792,7 +794,7 @@ export default function Feed() {
                         {current.recipe?.time}
                         {isFood
                           ? ` · Heat ${current.badges.spiceLevel}/5`
-                          : " · Sample guide"}
+                          : " · Guide"}
                       </small>
                     </div>
                   </div>

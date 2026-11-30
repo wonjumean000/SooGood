@@ -11,7 +11,7 @@ const TABS: { role: Role; label: string; icon: typeof User; href: string }[] = [
   { role: "admin", label: "Admin", icon: Crown, href: "/admin" },
 ];
 
-/** Floating Demo Role Switcher - toggles a MOCK session (sandbox only). */
+/** Floating Role Switcher - toggles a MOCK session (sandbox only). */
 export default function RoleSwitcher() {
   const { role, setRole, demoEnabled, toast } = useApp();
   const router = useRouter();
@@ -22,7 +22,7 @@ export default function RoleSwitcher() {
     await setRole(t.role);
     if (path !== t.href) router.push(t.href);
     router.refresh();
-    toast(`Demo role: ${t.label}`, "info");
+    toast(`Viewing as ${t.label}`, "info");
   };
 
   return (
@@ -30,10 +30,10 @@ export default function RoleSwitcher() {
       <div
         className="pointer-events-auto flex items-center gap-1 rounded-full bg-black/75 p-1 shadow-xl ring-1 ring-white/15 backdrop-blur-md"
         role="tablist"
-        aria-label="Demo Role Switcher"
+        aria-label="Role Switcher"
       >
         <span className="hidden pl-3 pr-1 text-[10px] font-bold uppercase tracking-wider text-white/50 sm:block">
-          Demo role - sample data
+          View as
         </span>
         {TABS.map((t) => {
           const Icon = t.icon;
