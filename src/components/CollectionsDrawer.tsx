@@ -105,7 +105,7 @@ export default function CollectionsDrawer({ products, onClose, onSelectProduct }
                 }}
                 className="group relative flex gap-3.5 p-3.5 rounded-2xl bg-stone-900 border border-stone-800 hover:border-soo-500/60 transition cursor-pointer"
               >
-                <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-2xl flex-shrink-0 shadow-md`}>
+                <div className={`w-16 h-16 rounded-xl bg-[#171412] flex items-center justify-center text-2xl flex-shrink-0 shadow-md`}>
                   {item.emoji}
                 </div>
                 <div className="flex-1 min-w-0 pr-6">

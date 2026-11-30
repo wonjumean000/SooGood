@@ -20,7 +20,7 @@ export default function KSceneNav({ active }: KSceneNavProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-soo-600 to-amber-500 font-black text-white text-base shadow-sm group-hover:scale-105 transition">
+          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-soo-600 font-black text-white text-base shadow-sm group-hover:scale-105 transition">
             K
           </div>
           <div>

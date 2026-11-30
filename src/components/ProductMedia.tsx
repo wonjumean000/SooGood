@@ -1,9 +1,13 @@
 "use client";
 
-import { ChefHat, Flame, Leaf, MapPin, Sparkles, Utensils } from "lucide-react";
 import { youtubeEmbed } from "@/lib/validate";
 
-/** Renders mp4 / YouTube shorts when a link exists; otherwise an animated poster card (no external assets needed). */
+/**
+ * Renders mp4 / YouTube shorts when a link exists.
+ * Otherwise a flat, typographic poster: solid warm ink, the Korean dish
+ * name set large as a watermark, a thin vermilion rule. No gradients,
+ * no floating icons, no sparkles — it does not pretend to be a photo.
+ */
 export default function ProductMedia({
   p,
   muted,
@@ -11,9 +15,8 @@ export default function ProductMedia({
 }: {
   p: {
     videoUrl: string;
-    gradient: string;
-    emoji: string;
     nameEn: string;
+    nameKo: string;
     corner?: string;
     category?: string;
   };
@@ -22,20 +25,8 @@ export default function ProductMedia({
 }) {
   const yt = p.videoUrl ? youtubeEmbed(p.videoUrl) : null;
   const isFile = p.videoUrl && /\.(mp4|webm|mov)(\?|$)/i.test(p.videoUrl);
-  const PosterIcon =
-    p.corner === "places"
-      ? MapPin
-      : p.corner === "beauty"
-        ? Sparkles
-        : p.category === "Sauces & Pastes"
-          ? Flame
-          : p.category === "Oils"
-            ? Leaf
-            : ChefHat;
   return (
-    <div
-      className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${p.gradient}`}
-    >
+    <div className="absolute inset-0 overflow-hidden bg-[#171412]">
       {isFile && active ? (
         <video
           src={p.videoUrl}
@@ -55,37 +46,19 @@ export default function ProductMedia({
       ) : (
         <>
           <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 20% 20%, #fff 0, transparent 40%), radial-gradient(circle at 80% 70%, #000 0, transparent 45%)",
-            }}
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-[3px] bg-[#E03E26]"
           />
-          <div className="absolute inset-0 flex items-center justify-center">
+          <div className="absolute inset-0 flex items-center justify-center px-6">
             <span
-              className="animate-floaty select-none text-white/80 drop-shadow-2xl"
               aria-hidden
+              className="select-none text-center text-[64px] font-black leading-none tracking-tight text-white/[0.13]"
             >
-              <PosterIcon size={112} strokeWidth={1} />
+              {p.nameKo}
             </span>
           </div>
-          {[Leaf, Sparkles, Utensils].map((Icon, i) => (
-            <span
-              key={i}
-              className="absolute animate-floaty text-white/25"
-              style={{
-                left: `${12 + i * 30}%`,
-                top: `${14 + (i % 2) * 48}%`,
-                animationDelay: `${i * 0.9}s`,
-              }}
-              aria-hidden
-            >
-              <Icon size={28} strokeWidth={1.2} />
-            </span>
-          ))}
         </>
       )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40" />
     </div>
   );
 }

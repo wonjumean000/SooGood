@@ -4,8 +4,8 @@ import AppProvider from '@/components/AppProvider';
 import RoleSwitcher from '@/components/RoleSwitcher';
 
 export const metadata: Metadata = {
-  title: 'SooGood - Portal to Korea',
-  description: 'K-Food discovery through short-form video. Recipes and rule-based English ingredient drafts with operator review.',
+  title: 'SooGood — Korean recipes from LOVE SOO',
+  description: 'Watch LOVE SOO cook Korean food in short clips. Get the recipe and the ingredients to make it at home.',
   icons: { icon: '/favicon.svg' },
 };
 

@@ -229,11 +229,10 @@ export default function SpotsPage() {
             <span>K-SPOT COMPASS · SEOUL & BEYOND</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Real-World K-Culture Travel Navigator
+            K-culture, in real places
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-stone-400 leading-relaxed">
-            Curated K-Drama filming locations, K-Pop rookie alleys, historic hanok spots, and local food alleys.
-            Equipped with exact subway exits and 1-click Korean Taxi Cards.
+            K-drama filming spots, K-pop rookie alleys, hanok streets, and local food alleys — with the exact subway exit and a one-tap Korean taxi card for each.
           </p>
 
           {/* Search Bar */}

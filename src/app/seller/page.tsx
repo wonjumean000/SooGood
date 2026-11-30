@@ -104,7 +104,7 @@ function SellerInner() {
             <textarea className="input mt-1" rows={3} value={form.koreanIngredientsRaw} onChange={set('koreanIngredientsRaw')} placeholder="통배추, 고춧가루, 멸치액젓, 마늘, 천일염" data-testid="ko-ingredients" />
           </label>
 
-          <button className="btn w-full bg-gradient-to-r from-violet-600 to-soo-500 text-white" onClick={generate} disabled={busy !== null} data-testid="gen-draft">
+          <button className="btn w-full bg-soo-500 text-white" onClick={generate} disabled={busy !== null} data-testid="gen-draft">
             {busy === 'draft' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} {busy === 'draft' ? 'Generating English draft...' : 'Generate English ingredient draft (rule-based demo)'}
           </button>
           <div className="flex gap-2">
