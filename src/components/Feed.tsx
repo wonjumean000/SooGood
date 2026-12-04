@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Bookmark,
   Check,
-  ChefHat,
   Compass,
   ExternalLink,
   Heart,
@@ -197,9 +196,9 @@ export default function Feed() {
     searchRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
   const guideTitles = [
-    "Pick a dish to cook",
-    "Check what you need",
-    "Cook it your way",
+    "Find your first scene",
+    "Choose your comfort zone",
+    "Make it yours",
   ];
 
   return (
@@ -213,10 +212,10 @@ export default function Feed() {
         <Link href="/" className="scene-brand">
           <span className="scene-logo">K.</span>
           <span>
-            K-SCENE<small>Shorts, recipes, and the ingredients to cook them.</small>
+            K-SCENE<small>Your everyday, a little more Korea.</small>
           </span>
         </Link>
-        <span className="scene-demo">PREVIEW</span>
+        <span className="scene-demo">DISCOVERY SANDBOX</span>
         <button
           className="scene-icon"
           onClick={openSaved}
@@ -228,12 +227,12 @@ export default function Feed() {
       </header>
       <div className="scene-layout">
         <aside className="scene-sidebar" aria-label="Main navigation">
-          <p className="scene-eyebrow">START HERE</p>
+          <p className="scene-eyebrow">YOUR NEXT SCENE</p>
           <button
             className={view === "discover" ? "scene-nav selected" : "scene-nav"}
             onClick={() => setView("discover")}
           >
-            <Home size={21} /> Browse
+            <Home size={21} /> Discover
           </button>
           <button
             className={view === "shorts" ? "scene-nav selected" : "scene-nav"}
@@ -273,9 +272,9 @@ export default function Feed() {
               Review dashboard <ArrowRight size={15} />
             </Link>
             <p>
-              Preview roles &amp; content.
+              Sample roles &amp; content.
               <br />
-              Checkout not available in this preview.
+              No checkout. No creator endorsement.
             </p>
           </div>
         </aside>
@@ -284,11 +283,11 @@ export default function Feed() {
             <div>
               <p className="scene-eyebrow">WATCH IT. SAVE IT. TRY IT.</p>
               <h1>
-                Watch a short.
+                Find your next
                 <br />
-                <em>Cook it tonight.</em>
+                <em>&quot;I could make that.&quot;</em>
               </h1>
-              <p>LOVE SOO&apos;s Korean recipes, with the ingredients to make them.</p>
+              <p>Korean inspiration, one small discovery at a time.</p>
               <button onClick={openGuide} className="scene-text-link">
                 Not sure where to start? <ArrowRight size={16} />
               </button>
@@ -379,7 +378,7 @@ export default function Feed() {
               </h2>
               <p role="status" aria-live="polite">
                 {items
-                  ? `${filtered.length} scenes${query ? ` matching “${query}”` : ""}`
+                  ? `${filtered.length} scenes${query ? ` matching “${query}”` : " to explore"}`
                   : "Loading scenes…"}
               </p>
             </div>
@@ -388,7 +387,7 @@ export default function Feed() {
                 aria-pressed={view === "discover"}
                 onClick={() => setView("discover")}
               >
-                Browse
+                Discover
               </button>
               <button
                 aria-pressed={view === "shorts"}
@@ -408,7 +407,7 @@ export default function Feed() {
           {!items && !error ? (
             <div className="scene-empty">
               <Loader2 className="animate-spin" />
-              <p>Loading scenes…</p>
+              <p>Loading your next scene…</p>
             </div>
           ) : filtered.length === 0 ? (
             <div className="scene-empty">
@@ -416,10 +415,10 @@ export default function Feed() {
               <h3>
                 {query
                   ? "No matching scenes yet"
-                  : "Nothing here yet"}
+                  : "A new corner is taking shape"}
               </h3>
               <p>
-                Try a different ingredient. Filters work
+                Try another ingredient or explore SooGood. Filters work
                 together.
               </p>
               <button className="scene-primary" onClick={reset}>
@@ -465,17 +464,19 @@ export default function Feed() {
                     )}
                     <div className="scene-media-top">
                       <span>
-                        {p.videoUrl ? "SHORT / RECIPE" : "POSTER / RECIPE"}
+                        {p.videoUrl
+                          ? "SHORT / RECIPE"
+                          : p.imageUrl
+                            ? "PHOTO / RECIPE"
+                            : "SAMPLE / POSTER"}
                       </span>
-                      {p.videoUrl && (
-                        <button
-                          className="scene-glass"
-                          onClick={() => setMuted((m) => !m)}
-                          aria-label={muted ? "Unmute" : "Mute"}
-                        >
-                          {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-                        </button>
-                      )}
+                      <button
+                        className="scene-glass"
+                        onClick={() => setMuted((m) => !m)}
+                        aria-label={muted ? "Unmute" : "Mute"}
+                      >
+                        {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
+                      </button>
                     </div>
                     <div className="scene-media-caption">
                       <span>{p.category}</span>
@@ -520,7 +521,7 @@ export default function Feed() {
                           Heat {p.spicyGuide?.level ?? p.badges.spiceLevel}/5
                         </span>
                       )}
-                      <span>{p.tryGuide?.difficulty || "Try it"}</span>
+                      <span>{p.tryGuide?.difficulty || "Explore"}</span>
                     </div>
                     <button
                       className="scene-primary"
@@ -548,8 +549,9 @@ export default function Feed() {
             </div>
           )}
           <p className="scene-footnote">
-            Saves stay in this browser. Ingredient and dietary information
-            needs independent checking.
+            Demo content. Saves stay in this browser. Ingredient and dietary
+            information needs independent checking. Photos: CC BY / CC BY-SA
+            via Openverse (Flickr, Wikimedia Commons) and CC0 via Rawpixel.
           </p>
         </div>
         <aside className="scene-right">
@@ -570,14 +572,14 @@ export default function Feed() {
             <button onClick={openGuide}>
               Start with me <ArrowRight size={17} />
             </button>
-            <small>Guided helper</small>
+            <small>Guided helper · No AI model connected</small>
           </section>
           <section className="scene-path">
             <p className="scene-eyebrow">FROM FEED TO REAL LIFE</p>
             {[
               [
                 "01",
-                "Pick a dish",
+                "Find a little inspiration",
                 "Browse scenes or search an ingredient.",
               ],
               [
@@ -587,7 +589,7 @@ export default function Feed() {
               ],
               [
                 "03",
-                "Save it for later",
+                "Save your next small win",
                 "Build a collection to come back to.",
               ],
             ].map(([n, t, d]) => (
@@ -603,7 +605,7 @@ export default function Feed() {
           <p className="scene-right-note">
             K-SCENE / SOOGOOD
             <br />
-            From LOVE SOO&apos;s kitchen to yours.
+            An independent discovery prototype.
           </p>
         </aside>
       </div>
@@ -613,7 +615,7 @@ export default function Feed() {
           onClick={() => setView("discover")}
         >
           <Home size={20} />
-          Browse
+          Discover
         </button>
         <button onClick={focusSearch}>
           <Search size={20} />
@@ -794,7 +796,7 @@ export default function Feed() {
                         {current.recipe?.time}
                         {isFood
                           ? ` · Heat ${current.badges.spiceLevel}/5`
-                          : " · Guide"}
+                          : " · Sample guide"}
                       </small>
                     </div>
                   </div>
@@ -843,7 +845,7 @@ export default function Feed() {
                     ? isFood
                       ? "Open recipe"
                       : "Open scene guide"
-                    : "Back to feed"}{" "}
+                    : "Explore feed"}{" "}
                   <ArrowRight size={16} />
                 </button>
               )}

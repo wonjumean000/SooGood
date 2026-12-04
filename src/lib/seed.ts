@@ -27,6 +27,7 @@ interface SeedDef {
   hashtags: string[];
   emoji: string;
   gradient: string;
+  imageUrl: string;
   raw: string;
   status: Product["status"];
   likes: number;
@@ -49,10 +50,11 @@ const defs: SeedDef[] = [
     situationalTags: ["pre-trip", "convenience-store"],
     priceUsd: 14.99,
     caption:
-      "Crunchy, tangy, fizzy - cut it, fry it, top with a runny egg. The ultimate comfort bowl. 🥬🔥",
+      "Crunchy, tangy, fizzy — cut it, fry it, top with a runny egg.",
     hashtags: ["kimchifriedrice", "kfood", "probiotic", "tryitout"],
     emoji: "🥬",
     gradient: "from-red-600 via-orange-500 to-amber-400",
+    imageUrl: "/images/kimchi.jpg",
     raw: "통배추, 무, 고춧가루, 쪽파, 마늘, 멸치액젓, 새우젓, 생강, 찹쌀, 설탕, 천일염",
     status: "Published",
     likes: 48210,
@@ -71,7 +73,7 @@ const defs: SeedDef[] = [
       {
         original: "Aged Fermented Kimchi",
         substitute: "Fresh Kimchi + 1 tsp White Rice Vinegar + pinch of sugar",
-        tip: "If your local supermarket only sells mild fresh kimchi, adding vinegar and letting it sit on the counter for 2 hours mimics 3-month aged tangy kimchi perfectly.",
+        tip: "If your local supermarket only sells mild fresh kimchi, adding vinegar and letting it sit on the counter for 2 hours mimics 3-month aged tangy kimchi.",
       },
       {
         original: "Gochugaru (Korean Chili Flakes)",
@@ -84,7 +86,7 @@ const defs: SeedDef[] = [
       label: "Medium Tangy Heat",
       scovilleEstimate: "1,500 - 2,500 SHU",
       firstTimerTip:
-        "Add 1 slice of mild Cheddar or Mozzarella on top, or mix in 1 Tbsp of Kewpie mayo. The fats instantly mellow the chili burn by half!",
+        "Add 1 slice of mild Cheddar or Mozzarella on top, or mix in 1 Tbsp of Kewpie mayo. The fats mellow the chili burn.",
     },
     tryGuide: {
       difficulty: "Beginner",
@@ -105,10 +107,11 @@ const defs: SeedDef[] = [
     situationalTags: ["convenience-store", "pre-trip"],
     priceUsd: 11.49,
     caption:
-      "The sweet-spicy-savory secret behind every viral Korean sauce. One spoon = instant restaurant vibes. 🌶️",
+      "Sweet, spicy, savory — the base of many Korean sauces. One spoon seasons a whole pan.",
     hashtags: ["gochujang", "koreansauce", "spicy", "easyrecipe"],
     emoji: "🌶️",
     gradient: "from-rose-700 via-red-600 to-orange-500",
+    imageUrl: "/images/gochujang.jpg",
     raw: "태양초고춧가루, 찹쌀, 물엿, 정제소금, 메주가루, 보리엿기름, 정제수",
     status: "Published",
     likes: 31877,
@@ -134,7 +137,7 @@ const defs: SeedDef[] = [
       label: "Bold Savory Heat",
       scovilleEstimate: "2,000 - 3,000 SHU",
       firstTimerTip:
-        'Start with 1 teaspoon rather than a full tablespoon. Melt extra butter or stir in 2 tablespoons of heavy cream for a viral "Rose Gochujang" pasta taste.',
+        'Start with 1 teaspoon rather than a full tablespoon. Melt extra butter or stir in 2 tablespoons of heavy cream for a "Rose Gochujang" pasta taste.',
     },
     tryGuide: {
       difficulty: "Beginner",
@@ -155,10 +158,11 @@ const defs: SeedDef[] = [
     situationalTags: ["non-spicy", "vegan-gf", "pre-trip"],
     priceUsd: 16.99,
     caption:
-      "Just a drizzle turns plain rice into magic. Fresh-pressed nutty aroma you can smell through the screen. 🌾",
+      "A drizzle over plain rice. Fresh-pressed, nutty aroma.",
     hashtags: ["sesameoil", "chamgireum", "pantry", "nonspicy"],
     emoji: "🫙",
     gradient: "from-yellow-600 via-amber-500 to-orange-400",
+    imageUrl: "/images/sesame-oil.jpg",
     raw: "참깨 100% (국산 참깨)",
     status: "Published",
     likes: 17094,
@@ -206,10 +210,11 @@ const defs: SeedDef[] = [
     situationalTags: ["convenience-store", "pre-trip"],
     priceUsd: 8.99,
     caption:
-      "The legendary Han River foil-bowl ramen. Sizzling noodles by the water under the night breeze. 🍜🌉",
+      "Han River foil-bowl ramen. Noodles by the water, under the night breeze.",
     hashtags: ["hangangramen", "conveniencestore", "seoultrip", "musttry"],
     emoji: "🍜",
     gradient: "from-indigo-600 via-purple-600 to-pink-500",
+    imageUrl: "/images/ramen.jpg",
     raw: "유탕면, 라면분말스프, 건더기스프, 모짜렐라치즈(국산원유), 어육소시지",
     status: "Published",
     likes: 39512,
@@ -235,7 +240,7 @@ const defs: SeedDef[] = [
       label: "Classic Shin Ramyun Heat",
       scovilleEstimate: "2,700 SHU",
       firstTimerTip:
-        "Drape American cheese over the broth and stir in the egg yolk. It turns the spicy soup into a rich, velvety ramen stew that is gentle on the stomach.",
+        "Drape American cheese over the broth and stir in the egg yolk. It turns the spicy soup into a rich, velvety ramen stew.",
     },
     tryGuide: {
       difficulty: "Beginner",
@@ -256,10 +261,11 @@ const defs: SeedDef[] = [
     situationalTags: ["non-spicy", "vegan-gf"],
     priceUsd: 18.99,
     caption:
-      "Roasted until the skin cracks and honey oozes out. Winter comfort food, Seoul-style. 🍠✨",
+      "Roasted until the skin cracks and honey oozes out. A winter snack, Seoul-style.",
     hashtags: ["sweetpotato", "gunggoguma", "koreansnack", "vegan"],
     emoji: "🍠",
     gradient: "from-amber-500 via-orange-500 to-rose-500",
+    imageUrl: "/images/sweet-potato.jpg",
     raw: "고구마(국산) 100%",
     status: "Published",
     likes: 22340,
@@ -306,10 +312,11 @@ const defs: SeedDef[] = [
     situationalTags: ["vegan-gf", "pre-trip"],
     priceUsd: 22.0,
     caption:
-      "Glass skin secret from Olive Young. 100% pure Centella soothing redness overnight. 💧✨",
+      "From Olive Young. 100% pure Centella, for redness overnight.",
     hashtags: ["kbeauty", "glassskin", "centella", "cica"],
     emoji: "💧",
     gradient: "from-teal-500 via-emerald-400 to-cyan-300",
+    imageUrl: "/images/centella.jpg",
     raw: "병풀추출물(Centella Asiatica Extract) 100%",
     status: "Published",
     likes: 29400,
@@ -355,15 +362,16 @@ const defs: SeedDef[] = [
     situationalTags: ["pre-trip", "convenience-store"],
     priceUsd: 0.0,
     caption:
-      "Sunset, river breeze, rental mat, and bubbling foil ramen. The #1 spot travelers bookmark. 📍🌅",
+      "Sunset, river breeze, rental mat, and bubbling foil ramen.",
     hashtags: ["seoulguide", "hangangpark", "yeouido", "travelkorea"],
     emoji: "📍",
     gradient: "from-blue-600 via-indigo-500 to-purple-600",
+    imageUrl: "/images/hangang.jpg",
     raw: "위치: 서울 영등포구 여의동로 330 (여의나루역 2번 출구 바로 앞)",
     status: "Published",
     likes: 51200,
     recipe: {
-      title: "How to Do Yeouido Park Like a Seoul Local",
+      title: "Yeouido Park Like a Local",
       time: "2 hours",
       steps: [
         "Take Seoul Subway Line 5 to Yeouinaru Station (여의나루역) and exit through Exit 2.",
@@ -427,6 +435,7 @@ export function buildSeed(): Product[] {
       priceUsd: d.priceUsd,
       purchaseUrl: "",
       videoUrl: "",
+      imageUrl: d.imageUrl,
       caption: d.caption,
       hashtags: d.hashtags,
       emoji: d.emoji,

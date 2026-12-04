@@ -1,13 +1,34 @@
 "use client";
 
+import { ChefHat, Flame, Leaf, MapPin, Sparkles, Utensils } from "lucide-react";
 import { youtubeEmbed } from "@/lib/validate";
 
 /**
- * Renders mp4 / YouTube shorts when a link exists.
- * Otherwise a flat, typographic poster: solid warm ink, the Korean dish
- * name set large as a watermark, a thin vermilion rule. No gradients,
- * no floating icons, no sparkles — it does not pretend to be a photo.
+ * Solid poster tones per corner, from the existing ink palette.
+ * The old multi-colour gradients (red->orange, indigo->purple->pink, ...)
+ * were the site's biggest AI-slop tell; posters are flat ink now.
  */
+export const MEDIA_TONES: Record<string, string> = {
+  food: "bg-ink-700",
+  beauty: "bg-ink-800",
+  places: "bg-ink-900",
+  creators: "bg-ink-800",
+};
+
+export function mediaTone(corner?: string): string {
+  return MEDIA_TONES[corner ?? ""] ?? "bg-ink-800";
+}
+
+/** Single static poster icon, by corner/category. No floating icons. */
+export function posterIconFor(corner?: string, category?: string) {
+  if (corner === "places") return MapPin;
+  if (corner === "beauty") return Sparkles;
+  if (category === "Sauces & Pastes") return Flame;
+  if (category === "Oils") return Leaf;
+  return ChefHat;
+}
+
+/** Renders mp4 / YouTube shorts when a link exists, then a real photo, otherwise a flat poster card (no external assets needed). */
 export default function ProductMedia({
   p,
   muted,
@@ -15,8 +36,11 @@ export default function ProductMedia({
 }: {
   p: {
     videoUrl: string;
+    imageUrl?: string;
+    /** Kept for data compat; rendering no longer uses gradients. */
+    gradient: string;
+    emoji: string;
     nameEn: string;
-    nameKo: string;
     corner?: string;
     category?: string;
   };
@@ -25,8 +49,9 @@ export default function ProductMedia({
 }) {
   const yt = p.videoUrl ? youtubeEmbed(p.videoUrl) : null;
   const isFile = p.videoUrl && /\.(mp4|webm|mov)(\?|$)/i.test(p.videoUrl);
+  const PosterIcon = posterIconFor(p.corner, p.category);
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#171412]">
+    <div className={`absolute inset-0 overflow-hidden ${mediaTone(p.corner)}`}>
       {isFile && active ? (
         <video
           src={p.videoUrl}
@@ -43,22 +68,22 @@ export default function ProductMedia({
           className="h-full w-full"
           allow="autoplay; encrypted-media"
         />
+      ) : p.imageUrl ? (
+        <img
+          src={p.imageUrl}
+          alt={p.nameEn}
+          className="h-full w-full object-cover"
+          loading="lazy"
+        />
       ) : (
-        <>
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-[3px] bg-[#E03E26]"
-          />
-          <div className="absolute inset-0 flex items-center justify-center px-6">
-            <span
-              aria-hidden
-              className="select-none text-center text-[64px] font-black leading-none tracking-tight text-white/[0.13]"
-            >
-              {p.nameKo}
-            </span>
-          </div>
-        </>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="select-none text-white/80" aria-hidden>
+            <PosterIcon size={112} strokeWidth={1} />
+          </span>
+        </div>
       )}
+      {/* Bottom legibility scrim (Impeccable system) — kept on purpose. */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/40" />
     </div>
   );
 }

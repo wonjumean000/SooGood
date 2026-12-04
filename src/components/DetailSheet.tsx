@@ -190,6 +190,16 @@ export default function DetailSheet({
           <span className="h-1.5 w-12 rounded-full bg-stone-300" />
         </div>
 
+        {p.imageUrl && (
+          <div className="relative mx-5 mt-2 h-44 overflow-hidden rounded-2xl">
+            <img
+              src={p.imageUrl}
+              alt={p.nameEn}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        )}
+
         {/* Top Header */}
         <div className="flex items-start justify-between gap-3 px-5 pb-2 pt-2">
           <div className="flex-1 pr-2">
@@ -418,8 +428,8 @@ export default function DetailSheet({
                 )}
 
                 <div className="rounded-xl bg-white/90 p-3 border border-red-100 text-xs text-stone-800 leading-relaxed">
-                  <span className="font-bold text-red-700">
-                    💡 First-timer tip:{" "}
+                  <span className="font-bold text-red-700 inline-flex items-center gap-1">
+                    <Lightbulb className="h-3.5 w-3.5" /> First-timer tip:{" "}
                   </span>
                   {spicy.firstTimerTip}
                 </div>
