@@ -9,13 +9,13 @@
 
 ## What it is
 
-SooGood is where LOVE SOO's short cooking clips turn into something you can actually make at home. You watch a clip, get the recipe, and buy the ingredients — no guessing, no dead ends.
+SooGood is where LOVE SOO's Korean recipes turn into something you can actually make at home. You open a recipe card, get the full guide, and save it to cook later — no guessing, no dead ends. (No checkout: this is a discovery prototype, not a store.)
 
-It is not a shop that lists products. It starts from the clip: what she cooked, how long it takes, what you need, and where to get it.
+It is not a shop that lists products. It starts from the recipe: what she cooked, how long it takes, what you need, and how to make it.
 
 ### K-Scene corners
 
-1. **SooGood (K-Food)**: the first corner, and the one this project ships. Watch a short recipe clip and cook it at home in about 5 minutes.
+1. **SooGood (K-Food)**: the first corner, and the one this project ships. Browse a recipe photo card and cook it at home in about 5 minutes. (Sellers can attach a short video link to a product; the seed data uses photos.)
 2. **K-Glow (K-Beauty & Skincare)**: Olive Young ranking items, cica/centella calming routines, US dupes, and saved routines.
 3. **K-Spots (Travel & Experience)**: Hangang Park instant-ramen spots, Seongsu cafe walks, K-drama filming locations with directions and ordering tips.
 4. **K-Creators (Creator Collabs)**: recipes and viral challenges from LOVE SOO and other creators.
@@ -25,7 +25,7 @@ It is not a shop that lists products. It starts from the clip: what she cooked, 
 ## What it does
 
 1. **Watch, then cook**
-   - A clip ends with a recipe, not just a like: difficulty, cook time, tools, and a step-by-step checklist you tick off while you cook.
+   - A recipe card opens to a full guide, not just a like: difficulty, cook time, tools, and a step-by-step checklist you tick off while you cook.
 
 2. **Substitutes when your store does not carry it**
    - *"What do I use if my local store has no gochujang?"*: gochujang → sriracha + miso, aged kimchi → regular kimchi + vinegar, with chef tips that were actually checked.
@@ -56,7 +56,7 @@ Core documents, written to the competition's requirements and the hypotheses we 
    - Verification grades and risk factors (verified vs. sample, kept separate)
 
 2. [**02. Technical Specification & System Architecture**](docs/02_technical_specification.md)
-   - Next.js 14 App Router + Tailwind CSS + PostgreSQL full-stack
+   - Next.js 14 App Router + Tailwind CSS (in-memory store; PostgreSQL is a future swap, not connected)
    - Video-first feed engine and interactive bottom-sheet structure
    - Rule-based English ingredient draft engine (LLM stand-in) and Big-9 allergen cross-check
    - Render Blueprint (`render.yaml`) infrastructure and scaling design
@@ -71,19 +71,23 @@ Core documents, written to the competition's requirements and the hypotheses we 
    - Three account types (Consumer, Seller, Admin), permissions and screen flows
    - Demo Role Switcher isolation and definition of done
 
+5. [**06. Fallback Product Suite Architecture**](docs/06_fallback_product_suite_architecture.md)
+   - K-Spots / K-Glow / K-Combos standalone pages and how they share the seed data
+   - Note: counts and features in this doc describe the design; the live pages are the source of truth
+
 ---
 
 ## Interactive prototype (Next.js 14 + Tailwind + Lucide + TypeScript)
 
 | Route | Role | What it does |
 |---|---|---|
-| `/` | Consumer | 9:16 vertical shorts feed (scroll-snap), sliding Recipe / English-ingredient / US-alternative bottom sheet, price display + optional seller-supplied external store link. No order/payment flow |
+| `/` | Consumer | Photo-card feed, sliding detail sheet (Try at Home / Substitutes & Spice / Ingredients & Safety tabs), save-to-collection. No order/payment flow; no price is shown on the feed (prices exist in data and show on `/glow` and `/combos`) |
 | `/seller` | Seller | Product form (metadata + shorts link), **rule-based English ingredient draft** preview (Big-9 allergen cross-check aid, reviewable draft — not a compliance determination), my-products status: `Draft → In Review → Published` |
 | `/admin` | Admin (operator) | Review queue with compliance checklist, **Approve / Reject / Unpublish**. Approval = operator review only (not a creator endorsement or certification). Approved products appear in the consumer feed immediately |
 
 **Demo Role Switcher** — floating top bar `[Consumer] [Seller] [Admin]`. Sandbox only: it asks `/api/session` for an **HMAC-signed** httpOnly demo cookie (hand-forged role cookies are rejected); set `DEMO_MODE=false` to disable it — then no login exists by design. This is not production authentication: self-selected sample sessions over in-memory sample data only. All authorization is enforced server-side in the route handlers (`src/lib/auth.ts`): sellers are bound to their own `vendorId` (other vendors' records return 404), admin endpoints return 403 to everyone else.
 
-**Out of scope (by design):** PG / payments / settlement / mock orders. Seed data: aged napa kimchi, sun-dried gochujang, honey sweet potatoes, sesame oil (+ one `In Review` seller item for the demo).
+**Out of scope (by design):** PG / payments / settlement / mock orders. Seed data (7 products, all Published): aged napa kimchi, sun-dried gochujang, honey sweet potatoes, sesame oil, Hangang convenience-store ramen pack, centella calming ampoule, Yeouido Hangang picnic guide.
 
 > The datastore is an in-memory sandbox store (`src/lib/store.ts`) — data resets on restart. It is isolated behind one module so it can be swapped for Prisma + Render PostgreSQL (see docs/02).
 
@@ -108,3 +112,4 @@ This project is built for **Render** (not Cloudflare). `Dockerfile` is a Next.js
 2. Switch to **Seller** — *Use sample* → **Generate English ingredient draft** → **Submit for review**.
 3. Switch to **Admin** — **Approve** it.
 4. Switch back to **Consumer** — the new product is live in the feed.
+
