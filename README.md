@@ -107,9 +107,24 @@ This project is built for **Render** (not Cloudflare). `Dockerfile` is a Next.js
 1. Render Dashboard → **New → Blueprint** → select this repo → **Apply**.
 2. Health check: `/api/health`. Optional env: `DEMO_MODE` (`true` by default), `DEMO_SECRET` (stable demo-cookie signing secret; random per boot if unset).
 
+**What the live deployment runs on**
+- **Service:** `soogood-web` — Render web service, Docker runtime, region Oregon (US West), branch `main`, `autoDeploy: true` (every push to `main` deploys automatically).
+- **Plan:** Starter ($7/mo) — always-on. Unlike the free tier, it does not sleep after inactivity, so the first visitor never waits for a cold start.
+- **Build:** `Dockerfile` is a 3-stage Node 20-alpine build (deps → builder → runner). The runner is a non-root user (`nextjs`), serves the Next.js `standalone` output, and binds `0.0.0.0:${PORT:-3000}` (Render injects `PORT` at runtime).
+- **Custom domain:** `kscene.xyz` points at the Render service.
+
+### Operations & reliability (Stable DevOps)
+- **Health check:** `GET /api/health` returns `{ "status": "ok", "service": "soogood-web", "time": "<ISO timestamp>" }`. Render probes it as the service health check, so a failed deploy does not replace the running instance.
+- **Deploy pipeline:** push to `main` → Render builds the Docker image → health check passes → traffic switches to the new instance. There is no separate CI pipeline (no GitHub Actions); `npm run lint && npm run typecheck` and `npm run build` are run locally before pushing.
+- **Rollback:** redeploy any previous commit from the Render dashboard (Deploys → select a deploy → Redeploy). No database migration is involved, so a rollback is a single click.
+- **Monitoring:** Render dashboard (deploy logs, runtime logs, CPU/memory graphs). There is no external alerting (no PagerDuty/UptimeRobot) — uptime is checked by hand and via the `/api/health` endpoint.
+- **Data durability:** the datastore is an in-memory sandbox store (`src/lib/store.ts`) — data resets on restart. This is by design for the demo; it is isolated behind one module so it can be swapped for Prisma + Render PostgreSQL (see docs/02). Do not treat seed or demo-submitted data as permanent.
+- **Capacity:** unmeasured. The Starter instance has not been load-tested; traffic expectations for the demo are low (judge walkthrough + a handful of visitors). If traffic grows, the next step is a Render plan upgrade, not a code change.
+
 ### Suggested judge walkthrough (not a timing guarantee)
 1. `/` — swipe the feed, open **Recipe** and the detail sheet.
 2. Switch to **Seller** — *Use sample* → **Generate English ingredient draft** → **Submit for review**.
 3. Switch to **Admin** — **Approve** it.
 4. Switch back to **Consumer** — the new product is live in the feed.
+
 
