@@ -78,9 +78,10 @@
 4. **Render 배포**: 별도 배포 단계에서 Render 시연 URL의 주요 흐름을 실제로 점검할 것. 현재 배포 완료·상시 무오류·수용량 보장이 아니며 결제·정산은 연결하지 않을 것.
 
 ## 5. 기존 문서와의 정합성
-`docs/02_technical_specification.md`에도 Mock Checkout/Amazon 링크, Admin/Creator 통합, Verified by Soo·FDA 관련 배지, 무검증 성능 보장이 남아 있다. 이 항목은 위 현재 범위와 충돌하므로 같은 기준으로 수정해야 하며 구현 완료 사항으로 소개하지 않는다.
+`docs/02_technical_specification.md`는 2026-12-04 기준으로 확인한 결과 Mock Checkout/Amazon 링크, Admin/Creator 통합, Verified by Soo·FDA 관련 배지, 무검증 성능 보장을 포함하지 않는다. 위 항목이 다시 들어오면 현재 범위와 충돌하므로 구현 완료 사항으로 소개하지 않는다.
 
 ## 6. 추가 검증 원칙
 - 콘텐츠 사용권·크리에이터 동의는 별도 확인한다. 샘플 영상·리뷰·지표를 표시한다.
 - 상태 흐름 제안은 Draft → In Review → Published이며 반려 사유·게시 중단과 수정 후 재검토를 포함한다.
 - 필드·상태·이벤트·완료 기준의 세부 매트릭스는 다음 설계 단계다. 이 문서 저장은 앱 코드·실거래·배포 실행 지시가 아니다.
+
