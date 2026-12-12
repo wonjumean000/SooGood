@@ -6,7 +6,7 @@ import { Role } from "@/lib/types";
 import { useApp } from "./AppProvider";
 
 const TABS: { role: Role; label: string; icon: typeof User; href: string }[] = [
-  { role: "consumer", label: "Consumer", icon: User, href: "/" },
+  { role: "consumer", label: "Consumer", icon: User, href: "/soogood" },
   { role: "seller", label: "Seller", icon: Store, href: "/seller" },
   { role: "admin", label: "Admin", icon: Crown, href: "/admin" },
 ];
@@ -16,7 +16,10 @@ export default function RoleSwitcher() {
   const { role, setRole, demoEnabled, toast } = useApp();
   const router = useRouter();
   const path = usePathname();
+  // The sandbox role switcher belongs to the seller/admin prototype, not to
+  // the K-Scene intelligence pages.
   if (!demoEnabled) return null;
+  if (path === "/" || path.startsWith("/lab")) return null;
 
   const go = async (t: (typeof TABS)[number]) => {
     await setRole(t.role);

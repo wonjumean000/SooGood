@@ -209,7 +209,7 @@ export default function Feed() {
         Skip to feed
       </a>
       <header className="scene-topbar">
-        <Link href="/" className="scene-brand">
+        <Link href="/soogood" className="scene-brand">
           <span className="scene-logo">K.</span>
           <span>
             K-SCENE<small>Your everyday, a little more Korea.</small>
