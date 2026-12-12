@@ -9,7 +9,7 @@ interface KSceneNavProps {
 
 export default function KSceneNav({ active }: KSceneNavProps) {
   const navItems = [
-    { id: "soogood", label: "🥢 SooGood", sub: "Creator Market", href: "/" },
+    { id: "soogood", label: "🥢 SooGood", sub: "Creator Market", href: "/soogood" },
     { id: "spots", label: "📍 K-Spots", sub: "Travel Compass", href: "/spots" },
     { id: "glow", label: "💄 K-Glow", sub: "Beauty Lab", href: "/glow" },
     { id: "combos", label: "🏪 K-Combos", sub: "Taste Lab", href: "/combos" },

@@ -1,4 +1,58 @@
-# SooGood — Korean recipes from LOVE SOO
+# K-Scene — ingredient intelligence for K-beauty
+
+> **Live:** `kscene.xyz` · **Stack:** Render (Next.js 14, Docker standalone)
+> **Base:** the Hack the Audience 2026 SooGood prototype, carried forward into a US/EU product.
+
+K-Scene reads a Korean cosmetic for both markets. The same sunscreen can be an ordinary cosmetic in
+Seoul, a compliant cosmetic in Paris and an unapproved new drug in New York — because the EU's Annex VI
+filter list and the FDA sunscreen monograph are different lists. K-Scene makes that difference visible
+on the label, on the shelf and in the seller's listing.
+
+## What is live
+
+| Route | What it does |
+|---|---|
+| `/` | The product: hero, live INCI scanner, EU/US verdicts per product report, methodology and primary sources |
+| `/lab` | The lab: scanner, six product reports, the ingredient index (search + "only where the EU and US differ") |
+| `/lab/product/[slug]` | A product report — verdicts, the findings that decide them, retail matching, a clip storyboard with ingredient cues, and the label order |
+| `/lab/ingredient/[slug]` | One substance: EU annex/limit, US status, flags, and the reports it appears in |
+| `/soogood` | The original SooGood K-Food feed, unchanged (moved from `/`) |
+| `/glow`, `/spots`, `/combos` | The other K-Scene corners, unchanged |
+
+### The scanner
+
+Paste an INCI list (or press an example) and it returns two readings:
+
+- **EU** — prohibited / restricted (with the Annex limit) / UV filter / fragrance-allergen labelling.
+- **US** — prohibited / OTC active / not in the FDA sunscreen monograph.
+
+It never guesses an amount. An INCI list is ordered but unlabelled, so a restricted substance reads
+"restricted — verify the amount", not "compliant". This is a reading aid, not legal advice or a safety
+verdict; the source and snapshot date are on every page.
+
+### Data and honesty
+
+- `src/lib/lab/ingredients.ts` — 48 substances with EU Annex and US status, checked December 2026 against
+  EUR-Lex (1223/2009 consolidated, Reg. 2024/996) and the FDA monograph/MoCRA. Each entry states its annex.
+- `src/lib/lab/products.ts` — INCI lists transcribed from public label listings, with the snapshot date on
+  each report. Formulas change; the report tells the reader to check their tube.
+- Retail offers are **indicative search destinations**, not live prices. Each table says so; the links open
+  the retailer's search for that product.
+- Regulatory claims are deliberately conservative: percentages are framed against the formulation amount,
+  which an INCI list does not show.
+
+## Verification (this branch)
+
+- `npm run typecheck` — clean.
+- `npm run build` — clean (static home, lab, product and ingredient pages; 48 ingredient pages).
+- Playwright at 390×844 and 1440×900 against the standalone server: no console/page errors, no horizontal
+  overflow, scanner returns the expected EU/US verdicts for four example formulas, the clip timeline advances
+  and the ingredient index filters, and `/soogood` still renders the original feed.
+- Security headers are set in `next.config.mjs` (nosniff, frame options, referrer policy, HSTS, permissions).
+
+## Legacy prototype (now under `/soogood`)
+
+
 
 > **Hack the Audience 2026** — Official project repository
 > **Site:** K-Scene (`kscene.xyz`) · **Lead corner:** SooGood (K-Food)

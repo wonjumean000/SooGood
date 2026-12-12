@@ -4,6 +4,10 @@ const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Inter Variable"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', '"Noto Sans"', 'sans-serif'],
+        serif: ['"Source Serif 4 Variable"', 'Georgia', '"Noto Serif KR"', 'serif'],
+      },
       colors: {
         soo: { 50: '#fff1f0', 100: '#ffe0dc', 200: '#ffc1b8', 400: '#ff6b57', 500: '#f0412b', 600: '#d42f1b', 700: '#a82414' },
         ink: { 900: '#14110f', 800: '#1f1a17', 700: '#2e2823' },

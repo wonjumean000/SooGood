@@ -18,8 +18,9 @@ body {
 }
 
 body {
-  background: #0C0A09;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #1D242B;
+  font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   -webkit-tap-highlight-color: transparent;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
@@ -1121,4 +1122,12 @@ button {
 
 .scene-search input::-webkit-search-cancel-button {
   -webkit-appearance: none;
+}
+
+/* K-Scene intelligence pages: editorial serif headings on a cool-white page. */
+.font-serif,
+h1.font-serif,
+h2.font-serif,
+h3.font-serif {
+  font-family: "Source Serif 4 Variable", Georgia, "Noto Serif KR", serif;
 }
